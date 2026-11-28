@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 - **The name stays on screen.** Each page's heading, such as a person's name, stays
   pinned to the top of the window as the page scrolls, with a thin line under it once
