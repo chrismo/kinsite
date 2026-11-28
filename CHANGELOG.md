@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The name stays on screen.** Each page's heading, such as a person's name, stays
+  pinned to the top of the window as the page scrolls, with a thin line under it once
+  it's pinned. Links to a section land below it. On a phone the heading is a little
+  smaller, so a long name takes less room.
 - **Shorter person pages.** Each part of a person's page is its own section, and
   clicking a heading folds it. Parents, spouse and children and siblings share one
   "Close family" section, which now comes before the life events. Each event is one

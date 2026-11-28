@@ -532,6 +532,16 @@ test('a photo is captioned by its title, then the link\'s caption; alt text desc
   ])
 })
 
+test('the page name stays at the top while the page scrolls, above photo labels, and links to a #section land below it', () => {
+  const h1 = CSS.match(/(?:^|\n|\})h1\{([^}]*)\}/)[1]
+  assert.match(h1, /position:sticky/)
+  assert.match(h1, /top:0/)
+  assert.match(h1, /background:var\(--bg\)/)
+  const z = Number(h1.match(/z-index:(\d+)/)?.[1])
+  assert.ok(z > Math.max(...[...CSS.matchAll(/z-index:(\d+)/g)].map(m => Number(m[1])).filter(n => n !== z)), 'above every other layer')
+  assert.match(CSS, /html\{[^}]*scroll-padding-top:/)
+})
+
 test('long words such as URLs wrap instead of widening the page on a phone', () => {
   assert.match(CSS, /\bbody\{[^}]*overflow-wrap:break-word/)
 })
