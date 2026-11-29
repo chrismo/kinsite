@@ -138,6 +138,8 @@ test('an event\'s fold counts the distinct sources it cites, and notes means onl
   const twice = new Renderer({ indi, fam, kin: new Kin(indi, fam, 'I1'), copied: new Map() }).personPage('I1').html
   assert.match(twice, /<span class="lbl">Born<\/span> 1931 <span class=more>2 sources<\/span>/)
   assert.deepEqual(citeText(twice), ['cite-1-1: [1] Paragraph 1', 'cite-1-2: [1] Paragraph 4', 'cite-2-1: [2] Census'])
+  assert.equal(twice.match(/<div class=uses>.*?<\/div>/)[0], '<div class=uses>Cited for: <a href="#cite-1-1">Born</a></div>',
+    'one back-link per event, to its first citation of the source')
 })
 
 test('with notes off, the source note is hidden but its author, publication and text still show', () => {
