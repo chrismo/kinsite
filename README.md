@@ -101,7 +101,8 @@ address, opens a folded section.
 Life events run in date order: births and christenings first, deaths and burials last,
 and the rest by year between them, undated ones last. An event with citations or notes
 shows as one line ending in what it holds, such as `▸ 2 sources · 1 scan · notes`;
-clicking the line opens them in place. "Show all sources" opens every event at once.
+clicking the line opens them in place. The count is of distinct sources: two citations
+of one source record count once. "Show all sources" opens every event at once.
 
 ## Facts and their sources
 
@@ -114,13 +115,23 @@ Life spans and the birth-year sort use the first version with a year. With
 restricted or not. A family's marriage works the same way: the spouse line shows the
 first `MARR` shown, marked preferred when there are others, with the rest under it.
 
-Under each event, folded until opened, come its notes and citations, numbered. A
-citation reads: the source's title, author (`AUTH`) and publication (`PUBL`), the
-citation's page, and the quoted text of the record; then the citation's own notes, the
-source's quoted `TEXT`, and the source's `NOTE`. A source's details repeat at every
-citation of it, since each event folds on its own. Citations on the person record or on the name shown are
-listed under Sources at the foot of the page. Marriages don't show notes or citations
-yet.
+Citations are numbered like footnotes: one number per source, in order of first
+appearance down the page, so every citation of the same `SOUR` record shares its
+number. Under each event, folded until opened, come its notes and citations. A
+citation shows only what is its own: its page, the quoted text of the record, scans,
+and its own notes. One with no page or text shows the source's title instead.
+
+Its number links to the source's entry in the Sources list at the foot of the page
+(`#src-1`, `#src-2`, …). Each source is listed once: its title, author (`AUTH`) and
+publication (`PUBL`), then "Cited for:" with a link back to each citation by event
+(`#cite-1-1`, `#cite-1-2`, …). Where several events share a label, the link adds the year,
+as in `Residence 1950`. The source's `TEXT` is folded under "Source text", and its
+`NOTE` comes last. Citations on the person record or on the name shown appear in their
+source's entry as "For this person", with their own page, text, scans and notes. A
+source given inline (`2 SOUR Told by Aunt Wenna`, with no record) has an entry of its
+own for each citation. Following a link in either direction opens any fold around the
+target and marks it briefly; the browser's Back button returns. Marriages don't show
+notes or citations yet.
 
 Plain `http://` and `https://` URLs in notes, citations, source details, event values
 and types, and image captions are links, opening in the same tab. Punctuation

@@ -2,13 +2,19 @@
 
 ## Unreleased
 
-- **Source details show with citations.** A source record's author (`AUTH`),
-  publication (`PUBL`), text (`TEXT`) and note (`NOTE`) used to be dropped, so a
-  citation showed only the source's title. Now each citation reads title, author and
-  publication, then its own page, text and notes, then the source's quoted text and
-  note. The details repeat at every citation of the source. `citations: false` hides
-  them all; `notes: false` hides the source's note. Changes to them don't appear in
-  What's new. (#76)
+- **Source details show, in a numbered list of sources.** A source record's author
+  (`AUTH`), publication (`PUBL`), text (`TEXT`) and note (`NOTE`) used to be dropped,
+  so a citation showed only the source's title. The Sources section at the foot of a
+  person page is now the page's list of sources, one entry per source record: title,
+  author and publication, "Cited for:" links back to each citation by event, the
+  source's text folded, and its note. Citations are numbered by source, so every
+  citation of one record shares a number, which links to its entry. Under an event, a
+  citation shows only its own page, text, scans and notes. Citations on the person or
+  the name shown appear in their source's entry as "For this person". Following a link
+  either way opens the folded event or section it lands in and marks the spot. An
+  event's "N sources" counts distinct sources. `citations: false` hides them all;
+  `notes: false` hides the source's note. Changes to them don't appear in What's new.
+  (#76, #79)
 - **Links in notes and citations.** A plain `http://` or `https://` URL in a note, a
   citation's page, text or notes, a source's details, an event's value or type, or an
   image caption is now a link, as in What's new entries. Trailing punctuation stays
