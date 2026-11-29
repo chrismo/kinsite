@@ -458,9 +458,9 @@ test('event notes and citations show under their event, numbered, with contact d
   assert.deepEqual(evidence(html), [
     'Died 3 MAR 1901 1 source · notes',
     'The Bible says March;\nask at [phone]',
-    '[1] Quill family Bible, p. 12 — Abner Quill, d. 3rd March 1901',
+    '[1] p. 12 — Abner Quill, d. 3rd March 1901',
     'Buried 1 source · notes',
-    '[2] Letter from [address], kept by [email]',
+    '[2] kept by [email]',
     'Call [phone]',
   ])
   assert.match(html, /<q>Abner Quill, d\. 3rd March 1901<\/q>/)
@@ -478,13 +478,14 @@ const sourced = () => {
   return { indi, kin: new Kin(indi, new Map(), 'I1') }
 }
 
-test('citations on the person and name go in a Sources list after the notes, numbered on from the events', () => {
+test('citations on the person and name go in the Sources list after the notes, numbered on from the events', () => {
   const { indi, kin } = sourced()
   const { html } = new Renderer({ indi, fam: new Map(), kin, copied: new Map() }).personPage('I1')
-  assert.match(html, /\[1\]<\/span> Parish register, f\. 3/)
+  assert.match(html, /\[1\]<\/a> f\. 3/)
   const foot = html.split('<h2>Sources</h2>')[1].split('</section>')[0]
   assert.ok(html.indexOf('<h2>Notes</h2>') < html.indexOf('<h2>Sources</h2>'))
-  assert.deepEqual(evidence(foot.split('<footer>')[0]), ['[2] Census of 1951, Kettleby, sheet 4', '[3] Ledger, call [phone]'])
+  assert.deepEqual(evidence(foot), ['Parish register', 'Cited for: Died', 'Census of 1951', 'For this person: Kettleby, sheet 4',
+    'Ledger', 'For this person: call [phone]'])
 })
 
 test('with citations off, events keep their notes but no citation or Sources list is shown', () => {
@@ -499,7 +500,7 @@ test('with notes off, person and event notes are not shown but citations and the
   indi.get('I1').events[0].sources[0].notes = ['Entry is faded']
   const { html } = new Renderer({ indi, fam: new Map(), kin, copied: new Map(), notes: false }).personPage('I1')
   assert.doesNotMatch(html, /Stone recut|Person note|<h2>Notes<\/h2>|class=note/)
-  assert.match(html, /\[1\]<\/span> Parish register, f\. 3<div class=enote>Entry is faded<\/div>/)
+  assert.match(html, /\[1\]<\/a> f\. 3<div class=enote>Entry is faded<\/div>/)
   assert.match(html, /<h2>Sources<\/h2>/)
 })
 

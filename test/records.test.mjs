@@ -140,8 +140,8 @@ test('an image a citation links is a record even where a person links it as a PH
 
 test('a citation with images ends in scan links that open the dialog, titled by the image; other files link by type', () => {
   const { html } = site().personPage('I1')
-  assert.match(html, /Census of Westmarch, Sheet 4B <span class=scans><a class="scan zoom" href="media\/census-1920.jpg" title="Census, 1920, sheet 4B">scan<\/a><\/span>/)
-  assert.match(html, /Census of Westmarch, Sheet 5A <span class=scans><a class="scan zoom" href="media\/census-1930.jpg" title="Census of Westmarch">scan<\/a> · <a class=scan href="media\/census-1930-transcript.pdf">PDF<\/a><\/span>/)
+  assert.match(html, /\[1\]<\/a> Sheet 4B <span class=scans><a class="scan zoom" href="media\/census-1920.jpg" title="Census, 1920, sheet 4B">scan<\/a><\/span>/)
+  assert.match(html, /For this person: Sheet 5A <span class=scans><a class="scan zoom" href="media\/census-1930.jpg" title="Census of Westmarch">scan<\/a> · <a class=scan href="media\/census-1930-transcript.pdf">PDF<\/a><\/span>/)
   assert.match(html, /<dialog id=zoom/)
 })
 
@@ -157,7 +157,7 @@ test('a citation with only a scan still shows', () => {
   const { indi, fam } = parseGedcom(GED.replace('3 PAGE Sheet 4B\n', '').replace('1 TITL Census of Westmarch\n', ''))
   const copied = new Map(FILES.map(f => [f, `media/${f}`]))
   const { html } = new Renderer({ indi, fam, kin: new Kin(indi, fam, 'I1'), copied }).personPage('I1')
-  assert.match(html, /<span class=cn>\[1\]<\/span> <span class=scans><a class="scan zoom" href="media\/census-1920.jpg"/)
+  assert.match(html, /<a class=cn href="#src-1">\[1\]<\/a> <span class=scans><a class="scan zoom" href="media\/census-1920.jpg"/)
 })
 
 test('scans from a restricted event, or with citations off, are not shown anywhere', () => {

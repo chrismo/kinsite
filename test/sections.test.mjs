@@ -187,6 +187,34 @@ test('on a page with the Show all sources button but no outline, the script stil
   assert.equal(B.hidden, false)
 })
 
+test('a #hash to a citation opens its folded event, scrolls to it, and marks it', () => {
+  const html = busy().personPage('I1').html
+  const page = run(html, { hash: '#cite-1-1' })
+  assert.ok(page.folds[0].open, 'the folded event opens')
+  assert.ok(page.secs.events.open)
+  const t = page.target('cite-1-1')
+  assert.equal(t.scrolled, 1, 'scrolled to, since it was hidden when the browser jumped')
+  assert.ok(t.cls.has('hit'))
+})
+
+test('following a citation number or a back-link opens a closed section or fold on the way and marks where it lands', () => {
+  const html = busy().personPage('I1').html
+  const page = run(html)
+  page.secs.sources.open = false
+  page.jumps.find(a => a.href === '#src-1').h.click()
+  assert.ok(page.secs.sources.open, 'the Sources section opens before the browser jumps')
+  assert.equal(page.target('src-1').hits, 1)
+  assert.equal(page.target('src-1').scrolled, 0, 'the browser does the jump')
+  page.jumps.find(a => a.href === '#cite-1-1').h.click()
+  assert.ok(page.folds[0].open)
+  page.loc.hash = '#cite-1-1'
+  page.win.hashchange()
+  assert.equal(page.target('cite-1-1').scrolled, 0, 'nothing was closed, so no extra scroll')
+  assert.equal(page.target('cite-1-1').hits, 2, 'marked again')
+  page.loc.hash = '#src-none'
+  assert.doesNotThrow(() => page.win.hashchange())
+})
+
 // Runs the page's outline script against a small stand-in for the DOM.
 // doc is the page's own box: height, and bottom (how far the page runs below the top of the window).
 // nav is the outline's box; each link in it is 30px tall.
@@ -195,26 +223,33 @@ function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 }
   assert.ok(script, 'the page has the outline script')
   const ids = sections(html).map(s => s[0])
   const el = (props = {}) => { const h = {}; return { h, ...props, addEventListener: (t, f) => { h[t] = f } } }
-  const secs = Object.fromEntries(ids.map(id => [id, { open: true }]))
+  const secs = Object.fromEntries(ids.map(id => [id, { tagName: 'DETAILS', open: true, parentElement: { tagName: 'SECTION', parentElement: null } }]))
   const sectionEl = id => ({ getBoundingClientRect: () => ({ top: tops[id] ?? 2000 }), querySelector: s => (s === 'details' ? secs[id] : null) })
   const nav = { scrollTop: 0, getBoundingClientRect: () => ({ top: box.top, bottom: box.top + box.height }) }
   const linkBox = i => { const top = box.top + 30 * i - nav.scrollTop; return { top, bottom: top + 30 } }
   const links = ids.map((id, i) => el({ href: `#${id}`, on: false, parentNode: nav, getBoundingClientRect: () => linkBox(i), getAttribute: () => `#${id}`, classList: { toggle(c, v) { if (c === 'on') links.find(a => a.href === `#${id}`).on = v } } }))
   const attrs = { 'aria-pressed': 'false' }
   const B = el({ hidden: true, textContent: 'Show all sources', getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = String(v) } })
-  const folds = (html.match(/<details class="evt fold">/g) ?? []).map(() => ({ open: false }))
+  const folds = (html.match(/<details class="evt fold">/g) ?? []).map(() => ({ tagName: 'DETAILS', open: false, parentElement: { tagName: 'DIV', parentElement: secs.events } }))
+  // A citation sits in the first folded event; a source in the Sources section.
+  const targets = {}, target = id => (targets[id] ??= {
+    hits: 0, scrolled: 0, cls: new Set(), parentElement: { tagName: 'DIV', parentElement: id.startsWith('cite-') ? folds[0] : secs.sources },
+    classList: { add(c) { if (c === 'hit') targets[id].hits++; targets[id].cls.add(c) }, remove(c) { targets[id].cls.delete(c) } },
+    scrollIntoView() { targets[id].scrolled++ },
+  })
+  const jumps = [...html.matchAll(/<a (?:class=cn )?href="#((?:src|cite)-[\w-]+)"/g)].map(m => el({ href: `#${m[1]}`, getAttribute: () => `#${m[1]}` }))
   const win = {}, loc = { hash }, timers = new Map()
   let n = 0
   const setTimeout = f => (timers.set(++n, f), n), clearTimeout = t => timers.delete(t)
   const settle = () => { for (const [t, f] of [...timers]) { timers.delete(t); f() } }
   new Function('document', 'addEventListener', 'location', 'innerHeight', 'setTimeout', 'clearTimeout', script)({
-    querySelectorAll: s => (s === 'nav.toc a' ? (noOutline ? [] : links) : s === 'details.fold' ? folds : []),
+    querySelectorAll: s => (s === 'nav.toc a' ? (noOutline ? [] : links) : s === 'details.fold' ? folds : s === 'a.cn,.uses a' ? jumps : []),
     querySelector: s => (s === 'button.all' && html.includes('class=all') ? B : null),
-    getElementById: id => (ids.includes(id) ? sectionEl(id) : null),
+    getElementById: id => (ids.includes(id) ? sectionEl(id) : /^(src|cite)-\d/.test(id) ? target(id) : null),
     documentElement: { getBoundingClientRect: () => doc },
   }, (t, f) => { win[t] = f }, loc, 1000, setTimeout, clearTimeout)
   const on = () => links.filter(a => a.on).map(a => a.href.slice(1))
-  return { B, folds, secs, links, nav, win, loc, on, tops, doc, settle }
+  return { B, folds, secs, links, nav, win, loc, on, tops, doc, settle, target, jumps }
 }
 
 test('life events run in date order between births and deaths; undated ones come last among them', () => {
