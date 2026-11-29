@@ -200,6 +200,13 @@ test('citations are matched by source and page, so retitling the source changes 
   assert.equal(changes(old, cur, { citations: false }), 'No changes.')
 })
 
+test('a source record\'s author, publication, text or note changes nothing, even on an untitled source', () => {
+  const old = edit(adaGets('1 SOUR @S2@\n1 BURI\n2 DATE 1902\n2 SOUR @S2@\n'), '0 TRLR', '0 @S2@ SOUR\n0 TRLR')
+  const cur = edit(old, '0 @S2@ SOUR\n', '0 @S2@ SOUR\n1 AUTH Marrowby vestry\n1 PUBL Printed 1903\n1 TEXT Ada\n1 NOTE Typescript\n')
+  assert.equal(changes(old, cur), 'No changes.')
+  assert.equal(changes(cur, old), 'No changes.')
+})
+
 test('photos and documents are keyed by FILE; a living person\'s media and media shared with them never appear', () => {
   const media = `0 @O1@ OBJE
 1 FILE ada.jpg
