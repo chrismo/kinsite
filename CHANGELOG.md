@@ -13,6 +13,10 @@
   citation's page, text or notes, a source's details, an event's value or type, or an
   image caption is now a link, as in What's new entries. Trailing punctuation stays
   outside the link. (#77)
+- **An outline on What's new.** With more than two deploys, the page has the same
+  outline as person pages: a row of dates under the heading, or a list in the left
+  margin on a wide screen that marks the deploy in view. A long list scrolls on its
+  own. (#71)
 
 ## 0.6.0
 

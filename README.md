@@ -360,7 +360,9 @@ under that build's privacy settings, as `kinsite diff` would, so one `news/` dir
 can feed a research site and a public site. A person later found to be living, or a fact
 later marked `RESN PRIVACY` or `CONFIDENTIAL`, drops out of past deploys on the next
 rebuild, and a deploy left with nothing to show is left off. Entries not yet stamped
-aren't shown. The build log says, for example,
+aren't shown. With more than two deploys on the page, an outline links to each one by
+date, as on person pages: a row under the heading, or a list in the left margin on a
+wide screen that marks the deploy in view. The build log says, for example,
 `news        : 4 deploys, 2 entries not yet stamped`.
 
 **Previewing the next deploy.** To read the next entry as it will appear, build with
