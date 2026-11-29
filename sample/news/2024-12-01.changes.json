@@ -1,0 +1,43 @@
+{
+  "date": "2024-12-01",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I4",
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "BEF 1899",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "event",
+      "op": "changed",
+      "id": "I10",
+      "from": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "14 AUG 1979",
+        "phrase": "",
+        "plac": "Fenwick Hollow, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "14 AUG 1979",
+        "phrase": "",
+        "plac": "Marrowby, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    }
+  ]
+}

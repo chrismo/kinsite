@@ -1,0 +1,67 @@
+{
+  "date": "2024-02-11",
+  "entries": [
+    "family-bible"
+  ],
+  "changes": [
+    {
+      "kind": "note",
+      "op": "added",
+      "id": "I1",
+      "event": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "ABT 1910",
+        "phrase": "",
+        "plac": "Marrowby, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": "The family Bible gives the winter of 1910; the stone in Saltmere reads\n1911 and may have been recut."
+    },
+    {
+      "kind": "citation",
+      "op": "added",
+      "id": "I1",
+      "event": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "ABT 1910",
+        "phrase": "",
+        "plac": "Marrowby, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": {
+        "sour": "S1",
+        "title": "Quill family Bible",
+        "page": "p. 12",
+        "text": "Abner Quill, wheelwright, went to his rest in the snow of 1910",
+        "notes": []
+      }
+    },
+    {
+      "kind": "preferred",
+      "op": "changed",
+      "id": "I1",
+      "from": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "1911",
+        "phrase": "",
+        "plac": "Saltmere, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "ABT 1910",
+        "phrase": "",
+        "plac": "Marrowby, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2024-11-17",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "removed",
+      "id": "I2",
+      "from": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "1921",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I2",
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "9 OCT 1921",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    }
+  ]
+}

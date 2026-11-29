@@ -1,0 +1,29 @@
+{
+  "date": "2024-07-14",
+  "entries": [
+    "census-1851"
+  ],
+  "changes": [
+    {
+      "kind": "citation",
+      "op": "added",
+      "id": "I1",
+      "to": {
+        "sour": "S3",
+        "title": "Census of Westmarch",
+        "page": "Marrowby, 1851, sheet 4",
+        "text": "",
+        "notes": [],
+        "media": [
+          {
+            "obje": "O3",
+            "file": "media/census-1851-sheet-4.png",
+            "title": "Census of Westmarch, Marrowby 1851, sheet 4 (placeholder image)",
+            "form": "image/png",
+            "medi": "PHOTO"
+          }
+        ]
+      }
+    }
+  ]
+}
