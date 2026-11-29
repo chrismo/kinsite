@@ -155,6 +155,17 @@ test('stamp: unstamped entries share one change list; a second deploy on a day g
   p.done()
 })
 
+test('stamp: a change record leaves out the cited source record\'s details', () => {
+  const p = project()
+  const cited = edit(edit(OLD, '2 PLAC Marrowby\n', '2 PLAC Marrowby\n2 SOUR @S1@\n3 PAGE f. 2\n'),
+    '0 TRLR', '0 @S1@ SOUR\n1 TITL Vestry book\n1 AUTH Marrowby vestry\n1 NOTE Kept in the attic\n0 TRLR')
+  const file = p.stamp('2026-11-14T12:00', cited)
+  const json = fs.readFileSync(file, 'utf8')
+  assert.match(json, /Vestry book/)
+  assert.doesNotMatch(json, /Marrowby vestry|Kept in the attic|"source"/)
+  p.done()
+})
+
 test('stamp: changes with no entry still make a file; no changes and no entries do nothing', () => {
   const p = project()
   assert.equal(p.stamp('2026-11-14T12:00'), null)
