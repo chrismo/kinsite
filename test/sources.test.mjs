@@ -106,6 +106,23 @@ test('with notes off, the source note is hidden but its author, publication and 
   assert.match(html, /<span class="lbl">Died<\/span> 3 MAR 2019 <span class=more>1 source<\/span>/)
 })
 
+test('with notes off, a citation of a source with only a note is not shown, and does not show its event', () => {
+  const ged = `0 @I1@ INDI
+1 NAME Edna /Pollard/
+1 RESI
+2 SOUR @S1@
+1 SOUR @S1@
+0 @S1@ SOUR
+1 NOTE Untitled typescript
+0 TRLR
+`
+  const { indi, fam } = parseGedcom(ged)
+  const render = notes => new Renderer({ indi, fam, kin: new Kin(indi, fam, 'I1'), copied: new Map(), notes }).personPage('I1').html
+  assert.match(render(true), /Untitled typescript/)
+  const html = render(false)
+  assert.doesNotMatch(html, /class=cite|Residence|Sources/)
+})
+
 test('with citations off, no source details show', () => {
   assert.doesNotMatch(page({ citations: false }), /Pollard family|Courier|kept bees|web search|Historical Society/)
 })
