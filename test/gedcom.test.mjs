@@ -237,7 +237,7 @@ const EVIDENCE = `0 HEAD
 0 @N1@ NOTE Shared notes are not read
 0 @S1@ SOUR
 1 TITL Quill family Bible
-1 AUTH not read
+1 ABBR not read
 0 @S2@ SOUR
 1 TITL Fernhollow churchyard
 2 CONT survey
@@ -300,7 +300,7 @@ test('a NOTE that points to a shared note record is skipped, not shown as its po
 test('citations on the person and on the shown name are person sources, keeping the source xref; dangling and void ones keep their page', () => {
   assert.deepEqual(parseGedcom(EVIDENCE).indi.get('I1').sources, [
     cite('S2', 'Fernhollow churchyard\nsurvey', 'Baptism roll'),
-    cite('S3', ''),
+    { ...cite('S3', ''), source: { auth: '', publ: '', text: '', notes: ['no title'] } },
     cite('VOID', '', 'Told by a cousin'),
     cite('S9', ''),
     cite('', 'Told by Aunt Wenna\nat the fair'),
