@@ -21,6 +21,11 @@
   the bottom of a person page or What's new couldn't be marked, and following a link to
   one marked the section above it. Now scrolling to the bottom marks the last section,
   and a followed link stays marked until you scroll again. (#71)
+- **What's new splits by year.** `whats-new.html` keeps the newest year and anything
+  not yet published. Older years move to pages such as `whats-new-2025.html`, and every
+  page has a row of year links. "Updated" links on person pages point at the right
+  year's page, and an old shared `whats-new.html#<date>` link is sent on to the page
+  that now has it. A site with one year of news looks as it did. (#72)
 
 ## 0.6.0
 

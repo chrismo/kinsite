@@ -577,3 +577,79 @@ test('What\'s new has an outline of its deploys once there are more than two sec
   assert.deepEqual(toc(p.build({}, since(p)).page('whats-new.html'))[0], ['pending', 'Not yet published'])
   p.done()
 })
+
+// Deploys in 2024, 2025 and 2026; each changes one more person.
+function threeYears() {
+  const p = project()
+  const v1 = edit(OLD, '2 DATE 1830', '2 DATE 1831')
+  p.stamp('2024-05-01T12:00', v1)
+  fs.copyFileSync(path.join(p.dir, 'tree.ged'), path.join(p.dir, 'old.ged'))
+  const v2 = edit(v1, '2 DATE 1825', '2 DATE 1824')
+  p.stamp('2025-03-01T12:00', v2)
+  fs.copyFileSync(path.join(p.dir, 'tree.ged'), path.join(p.dir, 'old.ged'))
+  p.stamp('2026-11-14T12:00', edit(v2, '2 DATE 1859', '2 DATE 1858'))
+  return p
+}
+const years = html => [...(html.match(/<nav class=years aria-label="Years">(.*?)<\/nav>/)?.[1] ?? '').matchAll(/<a href="([^"]+)"( aria-current=page)?>(\d+)<\/a>/g)]
+  .map(m => [m[3], m[1], !!m[2]])
+
+test('What\'s new splits by year: the newest year on whats-new.html, each older year on its own page', () => {
+  const p = threeYears()
+  const { page, has } = p.build()
+  const landing = page('whats-new.html')
+  assert.match(landing, /<h2 id=2026-11-14>/)
+  assert.doesNotMatch(landing, /<h2 id=2025|<h2 id=2024/)
+  assert.match(page('whats-new-2025.html'), /<title>What&#x27;s new in 2025<\/title>/)
+  assert.match(page('whats-new-2025.html'), /<h1>What&#x27;s new in 2025<\/h1>/)
+  assert.match(page('whats-new-2025.html'), /<h2 id=2025-03-01>1 March 2025<a class=self href="#2025-03-01"/)
+  assert.doesNotMatch(page('whats-new-2025.html'), /<h2 id=2026|<h2 id=2024|Not yet published/)
+  assert.match(page('whats-new-2024.html'), /<h2 id=2024-05-01>/)
+  assert.ok(!has('whats-new-2026.html'), 'the newest year lives on the landing page only')
+
+  const all = [['2026', 'whats-new.html'], ['2025', 'whats-new-2025.html'], ['2024', 'whats-new-2024.html']]
+  assert.deepEqual(years(landing), all.map(([y, f]) => [y, f, y === '2026']))
+  assert.deepEqual(years(page('whats-new-2024.html')), all.map(([y, f]) => [y, f, y === '2024']))
+  p.done()
+})
+
+test('a person\'s Updated link points at the year page that has the deploy', () => {
+  const p = threeYears()
+  const { page } = p.build()
+  assert.equal(updated(page('I3.html')), '<p class=updated><a href="whats-new-2024.html#2024-05-01">Updated 1 May 2024</a></p>')
+  assert.equal(updated(page('I2.html')), '<p class=updated><a href="whats-new-2025.html#2025-03-01">Updated 1 Mar 2025</a></p>')
+  assert.equal(updated(page('I1.html')), note('2026-11-14', '14 Nov 2026'))
+  p.done()
+})
+
+// Runs whats-new.html's script for links to deploys that have moved to a year page.
+function follow(html, hash) {
+  const script = [...html.matchAll(/<script>([^]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('location.replace'))
+  assert.ok(script, 'the landing page has the redirect script')
+  const loc = { hash, replace(u) { this.to = u } }, win = {}
+  new Function('location', 'addEventListener', script)(loc, (t, f) => { win[t] = f })
+  return { loc, win }
+}
+
+test('an old whats-new.html#<date> link is sent on to the year page that has it', () => {
+  const p = threeYears()
+  p.write('news/draft.md', 'Not yet stamped.\n')
+  const landing = p.build({}, since(p)).page('whats-new.html')
+  assert.equal(follow(landing, '#2025-03-01').loc.to, 'whats-new-2025.html#2025-03-01')
+  assert.equal(follow(landing, '#2024-05-01').loc.to, 'whats-new-2024.html#2024-05-01')
+  for (const h of ['#2026-11-14', '#pending', '#2023-01-01', '']) assert.equal(follow(landing, h).loc.to, undefined, h)
+  const { loc, win } = follow(landing, '')
+  loc.hash = '#2024-05-01'
+  win.hashchange()
+  assert.equal(loc.to, 'whats-new-2024.html#2024-05-01')
+  assert.ok(landing.indexOf('location.replace') < landing.indexOf('<h2 '), 'it runs before the page shows its deploys')
+  p.done()
+})
+
+test('news from one year makes one page with no year links or redirect', () => {
+  const p = project()
+  p.stamp('2026-11-14T12:00', edit(OLD, '2 DATE 1830', '2 DATE 1831'))
+  const { page, has } = p.build()
+  assert.doesNotMatch(page('whats-new.html'), /class=years|location\.replace/)
+  assert.ok(!has('whats-new-2026.html'))
+  p.done()
+})

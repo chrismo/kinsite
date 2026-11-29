@@ -365,6 +365,14 @@ date, as on person pages: a row under the heading, or a list in the left margin 
 wide screen that marks the deploy in view. The build log says, for example,
 `news        : 4 deploys, 2 entries not yet stamped`.
 
+**One page per year.** `whats-new.html` holds the newest year that has news, plus "Not
+yet published". Each older year gets its own page, such as `whats-new-2025.html`. When
+there's more than one year, every page starts with a row of year links, and the current
+year is marked. Once the first deploy of a new year is stamped, the year before moves to
+its own page. Person pages link straight to the right page, and a shared
+`whats-new.html#2025-08-10` link is sent on to `whats-new-2025.html#2025-08-10` by a
+small script (without JavaScript, the reader stays on `whats-new.html`).
+
 **Previewing the next deploy.** To read the next entry as it will appear, build with
 `SINCE` set to the GEDCOM that's live now:
 
@@ -381,7 +389,8 @@ variable, never a config key, so a deploy can't publish the preview by accident;
 with the recipe below (stamp, then build) nothing is pending at deploy anyway.
 
 **Updated notes.** A person page shows "Updated 14 Nov 2026" under the name, linking to
-that deploy on the page (`whats-new.html#2026-11-14`). The date is the latest deploy that,
+that deploy on its year's page (`whats-new.html#2026-11-14`, or `whats-new-2025.html#…`
+for an older year). The date is the latest deploy that,
 under this build's rules, lists a change under the person or has an entry mentioning
 them, so a line that isn't shown can't date-stamp a page. Private people never get the
 note, entries not yet stamped don't count, and the note doesn't age out. When building
