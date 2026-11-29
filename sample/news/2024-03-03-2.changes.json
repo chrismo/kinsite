@@ -1,0 +1,20 @@
+{
+  "date": "2024-03-03",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I8",
+      "to": {
+        "tag": "EMIG",
+        "type": "",
+        "val": "",
+        "date": "1901",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    }
+  ]
+}

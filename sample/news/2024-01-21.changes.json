@@ -1,0 +1,57 @@
+{
+  "date": "2024-01-21",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I1",
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "1911",
+        "phrase": "",
+        "plac": "Saltmere, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "preferred",
+      "op": "changed",
+      "id": "I1",
+      "from": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "ABT 1910",
+        "phrase": "",
+        "plac": "Marrowby, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "1911",
+        "phrase": "",
+        "plac": "Saltmere, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I1",
+      "to": {
+        "tag": "BURI",
+        "type": "",
+        "val": "",
+        "date": "",
+        "phrase": "",
+        "plac": "Saltmere churchyard",
+        "resn": ""
+      }
+    }
+  ]
+}

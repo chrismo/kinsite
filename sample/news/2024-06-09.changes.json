@@ -1,0 +1,22 @@
+{
+  "date": "2024-06-09",
+  "entries": [
+    "harvest-show"
+  ],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I10",
+      "to": {
+        "tag": "EVEN",
+        "type": "Harvest show",
+        "val": "Blue ribbon",
+        "date": "",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    }
+  ]
+}

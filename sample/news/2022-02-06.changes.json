@@ -1,0 +1,29 @@
+{
+  "date": "2022-02-06",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "changed",
+      "id": "I13",
+      "from": {
+        "tag": "OCCU",
+        "type": "",
+        "val": "Lightkeeper",
+        "date": "1960",
+        "phrase": "",
+        "plac": "Saltmere Light",
+        "resn": ""
+      },
+      "to": {
+        "tag": "OCCU",
+        "type": "",
+        "val": "Lightkeeper",
+        "date": "1960",
+        "phrase": "",
+        "plac": "Saltmere Light",
+        "resn": "CONFIDENTIAL"
+      }
+    }
+  ]
+}

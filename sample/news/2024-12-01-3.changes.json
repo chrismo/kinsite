@@ -1,0 +1,20 @@
+{
+  "date": "2024-12-01",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I9",
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "1987",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    }
+  ]
+}

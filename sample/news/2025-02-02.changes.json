@@ -1,0 +1,22 @@
+{
+  "date": "2025-02-02",
+  "entries": [
+    "hollis-overseas"
+  ],
+  "changes": [
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I8",
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "",
+        "phrase": "after 1920, overseas",
+        "plac": "",
+        "resn": ""
+      }
+    }
+  ]
+}

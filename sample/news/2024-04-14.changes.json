@@ -1,0 +1,52 @@
+{
+  "date": "2024-04-14",
+  "entries": [
+    "one-hollis"
+  ],
+  "changes": [
+    {
+      "kind": "note",
+      "op": "added",
+      "id": "I8",
+      "to": "Wrote home twice a year."
+    },
+    {
+      "kind": "person",
+      "op": "removed",
+      "id": "I7",
+      "was": {
+        "id": "I7",
+        "name": "Hollis Rooke",
+        "surn": "Rooke",
+        "giv": "Hollis",
+        "sex": "M",
+        "birt": {
+          "tag": "BIRT",
+          "val": "",
+          "date": "1879"
+        },
+        "deat": {},
+        "events": [
+          {
+            "tag": "BIRT",
+            "val": "",
+            "date": "1879"
+          }
+        ],
+        "famc": "F2",
+        "parentFams": [
+          {
+            "fam": "F2",
+            "pedi": "",
+            "phrase": "",
+            "stat": ""
+          }
+        ],
+        "fams": [],
+        "media": [],
+        "notes": [],
+        "sources": []
+      }
+    }
+  ]
+}

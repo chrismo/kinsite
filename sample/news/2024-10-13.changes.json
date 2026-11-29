@@ -1,0 +1,50 @@
+{
+  "date": "2024-10-13",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "note",
+      "op": "changed",
+      "id": "I10",
+      "from": "Kept the family ledger.",
+      "to": "Kept the family ledger. The ledger lists the shop telephone as\n555-555-0177 and the shop at 9 Brindle St."
+    },
+    {
+      "kind": "event",
+      "op": "changed",
+      "id": "I12",
+      "from": {
+        "tag": "BIRT",
+        "type": "",
+        "val": "",
+        "date": "1906",
+        "phrase": "",
+        "plac": "Quiet Brook, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": {
+        "tag": "BIRT",
+        "type": "",
+        "val": "",
+        "date": "1906",
+        "phrase": "",
+        "plac": "Quietbrook, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I12",
+      "to": {
+        "tag": "DEAT",
+        "type": "",
+        "val": "",
+        "date": "1990",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      }
+    }
+  ]
+}

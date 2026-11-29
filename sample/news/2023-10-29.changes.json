@@ -1,0 +1,80 @@
+{
+  "date": "2023-10-29",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "media",
+      "op": "added",
+      "id": "I3",
+      "to": {
+        "file": "media/harvest-show.png",
+        "title": "The Quills at the harvest show, about 1912 (placeholder image)",
+        "form": "image/png"
+      }
+    },
+    {
+      "kind": "media",
+      "op": "added",
+      "id": "I6",
+      "to": {
+        "file": "media/harvest-show.png",
+        "title": "The Quills at the harvest show, about 1912 (placeholder image)",
+        "form": "image/png"
+      }
+    },
+    {
+      "kind": "media",
+      "op": "added",
+      "id": "I9",
+      "to": {
+        "file": "media/harvest-show.png",
+        "title": "The Quills at the harvest show, about 1912 (placeholder image)",
+        "form": "image/png"
+      }
+    },
+    {
+      "kind": "note",
+      "op": "added",
+      "id": "I10",
+      "to": "Kept the family ledger."
+    },
+    {
+      "kind": "media",
+      "op": "added",
+      "id": "I10",
+      "to": {
+        "file": "media/gideon.png",
+        "title": "Gideon at the workbench (placeholder image)",
+        "form": "image/png"
+      }
+    },
+    {
+      "kind": "media",
+      "op": "added",
+      "id": "I10",
+      "to": {
+        "file": "media/harvest-show.png",
+        "title": "The Quills at the harvest show, about 1912 (placeholder image)",
+        "form": "image/png"
+      }
+    },
+    {
+      "kind": "marriage",
+      "op": "added",
+      "fam": "F3",
+      "spouses": [
+        "I3",
+        "I6"
+      ],
+      "to": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "17 OCT 1897",
+        "phrase": "",
+        "plac": "Lanternfield Chapel, Upper Fennel",
+        "resn": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2024-01-07",
+  "entries": [
+    "quill-elders"
+  ],
+  "changes": [
+    {
+      "kind": "person",
+      "op": "added",
+      "id": "I1"
+    },
+    {
+      "kind": "person",
+      "op": "added",
+      "id": "I2"
+    },
+    {
+      "kind": "parents",
+      "op": "main",
+      "id": "I3",
+      "fam": "F1",
+      "parents": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "kind": "marriage",
+      "op": "added",
+      "fam": "F1",
+      "spouses": [
+        "I1",
+        "I2"
+      ],
+      "marr": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "1868",
+        "phrase": "",
+        "plac": "Marrowby, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    }
+  ]
+}

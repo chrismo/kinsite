@@ -1,0 +1,33 @@
+{
+  "date": "2024-11-03",
+  "entries": [],
+  "changes": [
+    {
+      "kind": "marriage",
+      "op": "changed",
+      "fam": "F4",
+      "spouses": [
+        "I10",
+        "I12"
+      ],
+      "from": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "1928",
+        "phrase": "",
+        "plac": "Quietbrook, Tansy Shire, Westmarch",
+        "resn": ""
+      },
+      "to": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "1927",
+        "phrase": "",
+        "plac": "Quietbrook, Tansy Shire, Westmarch",
+        "resn": ""
+      }
+    }
+  ]
+}
