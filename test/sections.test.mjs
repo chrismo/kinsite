@@ -213,6 +213,9 @@ test('following a citation number or a back-link opens a closed section or fold 
   assert.equal(page.target('cite-1-1').hits, 2, 'marked again')
   page.loc.hash = '#src-none'
   assert.doesNotThrow(() => page.win.hashchange())
+  page.loc.hash = '#zoom'
+  page.win.hashchange()
+  assert.equal(page.target('zoom').hits, 0, 'only citations and sources are marked')
 })
 
 // Runs the page's outline script against a small stand-in for the DOM.
@@ -236,6 +239,7 @@ function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 }
     hits: 0, scrolled: 0, cls: new Set(), parentElement: { tagName: 'DIV', parentElement: id.startsWith('cite-') ? folds[0] : secs.sources },
     classList: { add(c) { if (c === 'hit') targets[id].hits++; targets[id].cls.add(c) }, remove(c) { targets[id].cls.delete(c) } },
     scrollIntoView() { targets[id].scrolled++ },
+    querySelector: () => null,
   })
   const jumps = [...html.matchAll(/<a (?:class=cn )?href="#((?:src|cite)-[\w-]+)"/g)].map(m => el({ href: `#${m[1]}`, getAttribute: () => `#${m[1]}` }))
   const win = {}, loc = { hash }, timers = new Map()
@@ -245,7 +249,7 @@ function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 }
   new Function('document', 'addEventListener', 'location', 'innerHeight', 'setTimeout', 'clearTimeout', script)({
     querySelectorAll: s => (s === 'nav.toc a' ? (noOutline ? [] : links) : s === 'details.fold' ? folds : s === 'a.cn,.uses a' ? jumps : []),
     querySelector: s => (s === 'button.all' && html.includes('class=all') ? B : null),
-    getElementById: id => (ids.includes(id) ? sectionEl(id) : /^(src|cite)-\d/.test(id) ? target(id) : null),
+    getElementById: id => (ids.includes(id) ? sectionEl(id) : /^((src|cite)-\d|zoom$)/.test(id) ? target(id) : null),
     documentElement: { getBoundingClientRect: () => doc },
   }, (t, f) => { win[t] = f }, loc, 1000, setTimeout, clearTimeout)
   const on = () => links.filter(a => a.on).map(a => a.href.slice(1))

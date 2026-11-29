@@ -253,3 +253,43 @@ test('back-links to events sharing a label add the year', () => {
 test('the outline script comes with a Sources list, so its links can open folded events', () => {
   assert.match(page(), /<script>\(function\(\)\{var L=document\.querySelectorAll\('nav\.toc a'\)/)
 })
+
+test('a back-link to an event whose type holds a URL is plain text inside the link, not a link in a link', () => {
+  const ged = `0 @I1@ INDI
+1 NAME Edna /Pollard/
+1 EVEN Joined
+2 TYPE See https://example.com/clubs
+2 SOUR @S1@
+0 @S1@ SOUR
+1 TITL Club roll
+0 TRLR
+`
+  const { indi, fam } = parseGedcom(ged)
+  const html = new Renderer({ indi, fam, kin: new Kin(indi, fam, 'I1'), copied: new Map() }).personPage('I1').html
+  assert.match(html, /<span class="lbl">See <a href="https:\/\/example\.com\/clubs">/, 'the event line still links the URL')
+  assert.equal(html.match(/<div class=uses>.*?<\/div>/)[0], '<div class=uses>Cited for: <a href="#cite-1-1">See https://example.com/clubs</a></div>')
+})
+
+test('repeated labels that the year cannot tell apart are numbered', () => {
+  const ged = `0 @I1@ INDI
+1 NAME Edna /Pollard/
+1 RESI
+2 DATE 1950
+2 SOUR @S1@
+1 RESI
+2 DATE 1950
+2 SOUR @S1@
+1 RESI
+2 DATE 1960
+2 SOUR @S1@
+1 RESI
+2 SOUR @S1@
+0 @S1@ SOUR
+1 TITL Directory
+0 TRLR
+`
+  const { indi, fam } = parseGedcom(ged)
+  const html = new Renderer({ indi, fam, kin: new Kin(indi, fam, 'I1'), copied: new Map() }).personPage('I1').html
+  assert.equal(strip(html.match(/<div class=uses>.*?<\/div>/)[0]),
+    'Cited for: Residence 1950 (1) · Residence 1950 (2) · Residence 1960 · Residence (4)')
+})
