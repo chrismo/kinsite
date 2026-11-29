@@ -569,7 +569,7 @@ test('What\'s new has an outline of its deploys once there are more than two sec
   p.write('news/kit.md', 'And @I9@.\n')
   p.stamp('2026-11-20T18:00')
   const html = p.build().page('whats-new.html')
-  assert.deepEqual(toc(html), [['2026-11-20-2', '20 Nov 2026'], ['2026-11-20', '20 Nov 2026'], ['2026-11-14', '14 Nov 2026']])
+  assert.deepEqual(toc(html), [['2026-11-20-2', '20 Nov 2026 (2)'], ['2026-11-20', '20 Nov 2026'], ['2026-11-14', '14 Nov 2026']])
   assert.ok(html.indexOf('<nav class=toc') < html.indexOf('<h2 '), 'the outline comes before the first deploy')
   assert.match(html, /<script>[^<]*nav\.toc/)
 
