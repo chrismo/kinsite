@@ -554,3 +554,26 @@ test('with SINCE, a page changed or mentioned in the preview links to it; Privat
   assert.doesNotMatch(pub.page('I7.html'), /whats-new/)
   p.done()
 })
+
+const toc = html => [...(html.match(/<nav class=toc aria-label="On this page">(.*?)<\/nav>/)?.[1] ?? '').matchAll(/<a href="#([\w-]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]])
+
+test('What\'s new has an outline of its deploys once there are more than two sections', () => {
+  const p = project()
+  p.stamp('2026-11-14T12:00', edit(OLD, '2 DATE 1830', '2 DATE 1831'))
+  fs.copyFileSync(path.join(p.dir, 'tree.ged'), path.join(p.dir, 'old.ged'))
+  p.stamp('2026-11-20T12:00', edit(OLD, '2 DATE 1830', '2 DATE 1832'))
+  assert.deepEqual(toc(p.build().page('whats-new.html')), [], 'two sections: no outline')
+  assert.doesNotMatch(p.build().page('whats-new.html'), /nav\.toc/, 'and no outline script')
+
+  fs.copyFileSync(path.join(p.dir, 'tree.ged'), path.join(p.dir, 'old.ged'))
+  p.write('news/kit.md', 'And @I9@.\n')
+  p.stamp('2026-11-20T18:00')
+  const html = p.build().page('whats-new.html')
+  assert.deepEqual(toc(html), [['2026-11-20-2', '20 Nov 2026'], ['2026-11-20', '20 Nov 2026'], ['2026-11-14', '14 Nov 2026']])
+  assert.ok(html.indexOf('<nav class=toc') < html.indexOf('<h2 '), 'the outline comes before the first deploy')
+  assert.match(html, /<script>[^<]*nav\.toc/)
+
+  p.write('news/draft.md', 'Not yet stamped.\n')
+  assert.deepEqual(toc(p.build({}, since(p)).page('whats-new.html'))[0], ['pending', 'Not yet published'])
+  p.done()
+})
