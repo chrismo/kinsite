@@ -17,6 +17,10 @@
   outline as person pages: a row of dates under the heading, or a list in the left
   margin on a wide screen that marks the deploy in view. A long list scrolls on its
   own. (#71)
+- **The outline marks the right section near the end of a page.** A short section at
+  the bottom of a person page or What's new couldn't be marked, and following a link to
+  one marked the section above it. Now scrolling to the bottom marks the last section,
+  and a followed link stays marked until you scroll again. (#71)
 
 ## 0.6.0
 
