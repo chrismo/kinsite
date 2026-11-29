@@ -26,6 +26,19 @@ test('linkify escapes the href and the text, so a URL cannot carry markup', () =
   assert.equal(linkify("https://example.org/it's"), a('https://example.org/it&#x27;s'))
 })
 
+test('a URL keeps parentheses it opens itself, and only those', () => {
+  assert.equal(linkify('See https://en.wikipedia.org/wiki/Foo_(bar).'), `See ${a('https://en.wikipedia.org/wiki/Foo_(bar)')}.`)
+  assert.equal(linkify('(see https://en.wikipedia.org/wiki/Foo_(bar))'), `(see ${a('https://en.wikipedia.org/wiki/Foo_(bar)')})`)
+  assert.equal(linkify('https://example.org/a_(b)_c, next'), `${a('https://example.org/a_(b)_c')}, next`)
+  assert.equal(linkify('https://example.org/a(b'), `${a('https://example.org/a')}(b`)
+})
+
+test('linkify cleans each piece; a URL the cleaning changes is shown cleaned, not linked', () => {
+  const clean = s => s.replace(/\d{3}-\d{3}-\d{4}/g, '[phone]')
+  assert.equal(linkify('Call 555-555-0142 or see https://example.com/x', clean), `Call [phone] or see ${a('https://example.com/x')}`)
+  assert.equal(linkify('https://example.com/rec?id=555-123-4567 here', clean), 'https://example.com/rec?id=[phone] here')
+})
+
 test('linkify leaves other schemes and bare hosts as text', () => {
   for (const s of ['javascript:alert(1)', 'ftp://example.org/x', 'mailto:x', 'example.org/x', 'https://', 'see https:// here']) {
     assert.doesNotMatch(linkify(s), /<a /, s)
