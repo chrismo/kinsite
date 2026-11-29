@@ -125,7 +125,8 @@ Its number links to the source's entry in the Sources list at the foot of the pa
 (`#src-1`, `#src-2`, …). Each source is listed once: its title, author (`AUTH`) and
 publication (`PUBL`), then "Cited for:" with a link back to each citation by event
 (`#cite-1-1`, `#cite-1-2`, …). Where several events share a label, the link adds the year,
-as in `Residence 1950`. The source's `TEXT` is folded under "Source text", and its
+as in `Residence 1950`, and a number, as in `Residence (2)`, where the year doesn't tell
+them apart. The source's `TEXT` is folded under "Source text", and its
 `NOTE` comes last. Citations on the person record or on the name shown appear in their
 source's entry as "For this person", with their own page, text, scans and notes. A
 source given inline (`2 SOUR Told by Aunt Wenna`, with no record) has an entry of its
