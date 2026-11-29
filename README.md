@@ -42,7 +42,7 @@ For your own tree, write a `kinsite.config.json` next to your GEDCOM:
 | `mediaRoot`       | Base directory for relative `FILE` paths of photos and documents              | the config's directory |
 | `anonymizeLiving` | Show living people only as "Private", for a public site (see Goals)           | `false`                |
 | `citations`       | Show source citations on person pages; event notes follow `notes`             | `true`                 |
-| `notes`           | Show person and event notes; a citation's own notes go with the citation       | `true`                 |
+| `notes`           | Show person, event and source notes; a citation's own notes go with it        | `true`                 |
 | `news`            | Directory of What's new entries and stamped changes (see "What's new")        | unset: no page         |
 | `who`             | Directory for identify-mode sessions (see "Photos")                           | `who`                  |
 
@@ -83,7 +83,7 @@ Each setting stands alone, so a public site can still show citations or notes. W
 `anonymizeLiving`, a living person's own notes and citations are withheld whatever these
 say, but notes and citations on other people's records are shown as written: they can
 still name a living relative. A citation's own notes go with the citation, so turning off
-only `notes` still publishes them.
+only `notes` still publishes them; a source record's `NOTE` follows `notes`.
 
 Everything in `sample/` is invented: names, places, dates, numbers and addresses.
 
@@ -114,10 +114,18 @@ Life spans and the birth-year sort use the first version with a year. With
 restricted or not. A family's marriage works the same way: the spouse line shows the
 first `MARR` shown, marked preferred when there are others, with the rest under it.
 
-Under each event, folded until opened, come its notes and citations, numbered: source
-title, page, and the quoted text of the record. Citations on the person record or on the name shown are
+Under each event, folded until opened, come its notes and citations, numbered. A
+citation reads: the source's title, author (`AUTH`) and publication (`PUBL`), the
+citation's page, and the quoted text of the record; then the citation's own notes, the
+source's quoted `TEXT`, and the source's `NOTE`. A source's details repeat at every
+citation of it, since each event folds on its own. Citations on the person record or on the name shown are
 listed under Sources at the foot of the page. Marriages don't show notes or citations
 yet.
+
+Plain `http://` and `https://` URLs in notes, citations, source details, event values
+and types, and image captions are links, opening in the same tab. Punctuation
+right after a URL, such as a closing `.` or `)`, stays outside the link. Other schemes
+stay plain text.
 
 ## Parent families
 
@@ -288,8 +296,8 @@ read as changed; anything left over was added or removed. A fact whose date and 
 both changed reads as one removal and one addition. Only versions the page shows are
 matched: one with no date, place, value, note or citation is skipped, except a bare
 birth or death with no other version, which the page shows as "date unknown". Notes
-are matched by text, and citations by source and page, so retitling a `SOUR` record
-changes nothing.
+are matched by text, and citations by source and page, so retitling a `SOUR` record,
+or changing its author, publication, text or note, changes nothing.
 
 The list follows the config's privacy settings, so the same two files can be checked
 against a research site and a public site. With `anonymizeLiving`, nothing is said

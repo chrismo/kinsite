@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **Source details show with citations.** A source record's author (`AUTH`),
+  publication (`PUBL`), text (`TEXT`) and note (`NOTE`) used to be dropped, so a
+  citation showed only the source's title. Now each citation reads title, author and
+  publication, then its own page, text and notes, then the source's quoted text and
+  note. The details repeat at every citation of the source. `citations: false` hides
+  them all; `notes: false` hides the source's note. Changes to them don't appear in
+  What's new. (#76)
+- **Links in notes and citations.** A plain `http://` or `https://` URL in a note, a
+  citation's page, text or notes, a source's details, an event's value or type, or an
+  image caption is now a link, as in What's new entries. Trailing punctuation stays
+  outside the link. (#77)
+
 ## 0.6.0
 
 - **The name stays on screen.** Each page's heading, such as a person's name, stays
