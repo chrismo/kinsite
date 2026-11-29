@@ -295,3 +295,24 @@ test('repeated labels that the year cannot tell apart are numbered', () => {
   assert.equal(strip(html.match(/<div class=uses>.*?<\/div>/)[0]),
     'Cited for: Residence 1950 (1) · Residence 1950 (2) · Residence 1960 · Residence (4)')
 })
+
+test('two events that end up with the same back-link name each keep their back-link', () => {
+  const ged = `0 @I1@ INDI
+1 NAME Edna /Pollard/
+1 EVEN
+2 TYPE Residence 1950 (1)
+2 SOUR @S1@
+1 RESI
+2 DATE 1950
+2 SOUR @S1@
+1 RESI
+2 DATE 1950
+2 SOUR @S1@
+0 @S1@ SOUR
+1 TITL Directory
+0 TRLR
+`
+  const { indi, fam } = parseGedcom(ged)
+  const html = new Renderer({ indi, fam, kin: new Kin(indi, fam, 'I1'), copied: new Map() }).personPage('I1').html
+  assert.equal(strip(html.match(/<div class=uses>.*?<\/div>/)[0]), 'Cited for: Residence 1950 (1) · Residence 1950 (2) · Residence 1950 (1)')
+})
