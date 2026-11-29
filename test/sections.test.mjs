@@ -103,9 +103,9 @@ test('a Show all sources button, hidden until the script runs, opens and closes 
 
 test('the outline marks the section in view, and following a link or a #hash opens a folded section', () => {
   const html = busy().personPage('I1').html
+  assert.deepEqual(run(html, { tops: { tree: -900, photos: -500, kin: 100, events: 600 } }).on(), ['kin'])
   const page = run(html, { hash: '#notes', tops: { tree: -900, photos: -500, kin: 100, events: 600 } })
   assert.ok(page.secs.notes.open, 'a hash on load opens its section')
-  assert.deepEqual(page.links.filter(a => a.on).map(a => a.href), ['#kin'])
   page.secs.kin.open = false
   page.links.find(a => a.href === '#kin').h.click()
   assert.ok(page.secs.kin.open)
@@ -117,8 +117,56 @@ test('the outline marks the section in view, and following a link or a #hash ope
   assert.doesNotThrow(() => page.win.hashchange())
 })
 
+test('at the bottom of the page the outline marks the last section, even a short one', () => {
+  const html = busy().personPage('I1').html
+  const ids = sections(html).map(s => s[0])
+  const last = ids.at(-1), before = ids.at(-2)
+  const page = run(html, { tops: { [before]: 100, [last]: 700 } })
+  assert.deepEqual(page.on(), [before], 'away from the bottom, the section past 30% of the window')
+  page.doc.bottom = 1000
+  page.win.scroll()
+  assert.deepEqual(page.on(), [last], 'scrolled all the way down')
+  page.doc.bottom = 1300
+  page.win.scroll()
+  assert.deepEqual(page.on(), [before], 'part way into the last screenful, the line has only moved part way')
+})
+
+test('at the top of a short page the outline marks the first section in view, not one lower down', () => {
+  const html = busy().personPage('I1').html
+  const page = run(html, { tops: { tree: 60, photos: 500, kin: 900 }, doc: { height: 1200, bottom: 1200 } })
+  assert.deepEqual(page.on(), ['tree'])
+})
+
+test('a followed link stays marked until the reader scrolls again after the jump', () => {
+  const html = busy().personPage('I1').html
+  const ids = sections(html).map(s => s[0])
+  const last = ids.at(-1), before = ids.at(-2)
+  const page = run(html, { tops: { [before]: 2000, [last]: 2300 } })
+  page.links.find(a => a.href === `#${before}`).h.click()
+  assert.deepEqual(page.on(), [before], 'marked straight away')
+  Object.assign(page.tops, { [before]: 90, [last]: 390 })
+  page.doc.bottom = 1000
+  page.win.scroll()
+  page.settle()
+  assert.deepEqual(page.on(), [before], 'the page cannot scroll far enough to bring it to the line')
+  Object.assign(page.tops, { [ids.at(-3)]: 100, [before]: 700, [last]: 1000 })
+  page.doc.bottom = 1610
+  page.win.scroll()
+  assert.deepEqual(page.on(), [ids.at(-3)], 'scrolling again goes back to the usual rule, though it is still on screen')
+})
+
+test('a #hash on load is marked until the reader scrolls', () => {
+  const html = busy().personPage('I1').html
+  const page = run(html, { hash: '#notes', tops: { kin: -800, notes: 90, sources: 200 } })
+  assert.deepEqual(page.on(), ['notes'])
+  page.settle()
+  page.win.scroll()
+  assert.deepEqual(page.on(), ['sources'])
+})
+
 // Runs the page's outline script against a small stand-in for the DOM.
-function run(html, { hash = '', tops = {} } = {}) {
+// doc is the page's own box: height, and bottom (how far the page runs below the top of the window).
+function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 } } = {}) {
   const script = [...html.matchAll(/<script>([^]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('nav.toc'))
   assert.ok(script, 'the page has the outline script')
   const ids = sections(html).map(s => s[0])
@@ -129,13 +177,18 @@ function run(html, { hash = '', tops = {} } = {}) {
   const attrs = { 'aria-pressed': 'false' }
   const B = el({ hidden: true, textContent: 'Show all sources', getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = String(v) } })
   const folds = (html.match(/<details class="evt fold">/g) ?? []).map(() => ({ open: false }))
-  const win = {}, loc = { hash }
-  new Function('document', 'addEventListener', 'location', 'innerHeight', script)({
+  const win = {}, loc = { hash }, timers = new Map()
+  let n = 0
+  const setTimeout = f => (timers.set(++n, f), n), clearTimeout = t => timers.delete(t)
+  const settle = () => { for (const [t, f] of [...timers]) { timers.delete(t); f() } }
+  new Function('document', 'addEventListener', 'location', 'innerHeight', 'setTimeout', 'clearTimeout', script)({
     querySelectorAll: s => (s === 'nav.toc a' ? links : s === 'details.fold' ? folds : []),
     querySelector: s => (s === 'button.all' && html.includes('class=all') ? B : null),
     getElementById: id => (ids.includes(id) ? sectionEl(id) : null),
-  }, (t, f) => { win[t] = f }, loc, 1000)
-  return { B, folds, secs, links, win, loc }
+    documentElement: { getBoundingClientRect: () => doc },
+  }, (t, f) => { win[t] = f }, loc, 1000, setTimeout, clearTimeout)
+  const on = () => links.filter(a => a.on).map(a => a.href.slice(1))
+  return { B, folds, secs, links, win, loc, on, tops, doc, settle }
 }
 
 test('life events run in date order between births and deaths; undated ones come last among them', () => {
