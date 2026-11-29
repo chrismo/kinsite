@@ -123,7 +123,7 @@ and its own notes. One with no page or text shows the source's title instead.
 
 Its number links to the source's entry in the Sources list at the foot of the page
 (`#src-1`, `#src-2`, …). Each source is listed once: its title, author (`AUTH`) and
-publication (`PUBL`), then "Cited for:" with a link back to each citation by event
+publication (`PUBL`), then "Cited for:" with a link back to each event citing it
 (`#cite-1-1`, `#cite-1-2`, …). Where several events share a label, the link adds the year,
 as in `Residence 1950`, and a number, as in `Residence (2)`, where the year doesn't tell
 them apart. The source's `TEXT` is folded under "Source text", and its
