@@ -164,16 +164,42 @@ test('a #hash on load is marked until the reader scrolls', () => {
   assert.deepEqual(page.on(), ['sources'])
 })
 
+test('a margin outline too long for the window scrolls itself to keep the marked link in view', () => {
+  const html = busy().personPage('I1').html
+  const ids = sections(html).map(s => s[0])
+  const page = run(html, { tops: { tree: -900 }, nav: { top: 100, height: 60 } })
+  assert.deepEqual(page.on(), ['tree'])
+  assert.equal(page.nav.scrollTop, 0, 'the first link is already in view')
+  page.tops[ids[4]] = 100
+  page.win.scroll()
+  assert.equal(page.nav.scrollTop, 90, 'scrolled down just far enough to show the fifth link')
+  page.nav.scrollTop = 0
+  page.win.scroll()
+  assert.equal(page.nav.scrollTop, 0, 'the reader can scroll the outline while the mark stays put')
+  page.tops[ids[4]] = 2000
+  page.nav.scrollTop = 200
+  page.win.scroll()
+  assert.equal(page.nav.scrollTop, 0, 'scrolled back up to the first link')
+})
+
+test('on a page with the Show all sources button but no outline, the script still runs', () => {
+  const { B } = run(busy().personPage('I1').html, { noOutline: true })
+  assert.equal(B.hidden, false)
+})
+
 // Runs the page's outline script against a small stand-in for the DOM.
 // doc is the page's own box: height, and bottom (how far the page runs below the top of the window).
-function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 } } = {}) {
+// nav is the outline's box; each link in it is 30px tall.
+function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 }, nav: box = { top: 0, height: 10000 }, noOutline = false } = {}) {
   const script = [...html.matchAll(/<script>([^]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('nav.toc'))
   assert.ok(script, 'the page has the outline script')
   const ids = sections(html).map(s => s[0])
   const el = (props = {}) => { const h = {}; return { h, ...props, addEventListener: (t, f) => { h[t] = f } } }
   const secs = Object.fromEntries(ids.map(id => [id, { open: true }]))
   const sectionEl = id => ({ getBoundingClientRect: () => ({ top: tops[id] ?? 2000 }), querySelector: s => (s === 'details' ? secs[id] : null) })
-  const links = ids.map(id => el({ href: `#${id}`, on: false, getAttribute: () => `#${id}`, classList: { toggle(c, v) { if (c === 'on') links.find(a => a.href === `#${id}`).on = v } } }))
+  const nav = { scrollTop: 0, getBoundingClientRect: () => ({ top: box.top, bottom: box.top + box.height }) }
+  const linkBox = i => { const top = box.top + 30 * i - nav.scrollTop; return { top, bottom: top + 30 } }
+  const links = ids.map((id, i) => el({ href: `#${id}`, on: false, parentNode: nav, getBoundingClientRect: () => linkBox(i), getAttribute: () => `#${id}`, classList: { toggle(c, v) { if (c === 'on') links.find(a => a.href === `#${id}`).on = v } } }))
   const attrs = { 'aria-pressed': 'false' }
   const B = el({ hidden: true, textContent: 'Show all sources', getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = String(v) } })
   const folds = (html.match(/<details class="evt fold">/g) ?? []).map(() => ({ open: false }))
@@ -182,13 +208,13 @@ function run(html, { hash = '', tops = {}, doc = { height: 10000, bottom: 5000 }
   const setTimeout = f => (timers.set(++n, f), n), clearTimeout = t => timers.delete(t)
   const settle = () => { for (const [t, f] of [...timers]) { timers.delete(t); f() } }
   new Function('document', 'addEventListener', 'location', 'innerHeight', 'setTimeout', 'clearTimeout', script)({
-    querySelectorAll: s => (s === 'nav.toc a' ? links : s === 'details.fold' ? folds : []),
+    querySelectorAll: s => (s === 'nav.toc a' ? (noOutline ? [] : links) : s === 'details.fold' ? folds : []),
     querySelector: s => (s === 'button.all' && html.includes('class=all') ? B : null),
     getElementById: id => (ids.includes(id) ? sectionEl(id) : null),
     documentElement: { getBoundingClientRect: () => doc },
   }, (t, f) => { win[t] = f }, loc, 1000, setTimeout, clearTimeout)
   const on = () => links.filter(a => a.on).map(a => a.href.slice(1))
-  return { B, folds, secs, links, win, loc, on, tops, doc, settle }
+  return { B, folds, secs, links, nav, win, loc, on, tops, doc, settle }
 }
 
 test('life events run in date order between births and deaths; undated ones come last among them', () => {
