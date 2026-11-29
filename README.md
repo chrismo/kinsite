@@ -124,8 +124,9 @@ yet.
 
 Plain `http://` and `https://` URLs in notes, citations, source details, event values
 and types, and image captions are links, opening in the same tab. Punctuation
-right after a URL, such as a closing `.` or `)`, stays outside the link. Other schemes
-stay plain text.
+right after a URL, such as a closing `.` or `)`, stays outside the link, though a
+URL keeps a pair of parentheses of its own, as in `…/wiki/Foo_(bar)`. Other schemes
+stay plain text, and so does a URL that redaction changed.
 
 ## Parent families
 
