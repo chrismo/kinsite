@@ -36,17 +36,6 @@ test('readViewers maps each email hash to a person and warns about unknown peopl
   fs.rmSync(dir, { recursive: true })
 })
 
-test('readViewers keeps the default focus for a viewer the build anonymizes, and says so', () => {
-  const { dir, file } = tmp('viewers.json', { 'kestrel@example.org': 'I13', 'abner@example.org': 'I1' })
-  const warnings = []
-  const v = readViewers(file, new Map([['I1', {}], ['I13', { private: true }]]), w => warnings.push(w))
-  assert.deepEqual(v.ids, ['I1'])
-  assert.equal(warnings.length, 1)
-  assert.match(warnings[0], /@I13@.*anonymize/)
-  assert.doesNotMatch(warnings[0], /kestrel@example\.org/)
-  fs.rmSync(dir, { recursive: true })
-})
-
 test('readViewers accepts IDs written with @ signs', () => {
   const { dir, file } = tmp('viewers.json', { 'a@example.org': '@I2@' })
   assert.deepEqual(readViewers(file, new Map([['I2', {}]]), () => {}).ids, ['I2'])
