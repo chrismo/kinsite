@@ -10,8 +10,10 @@
 - **A fact rewritten and restricted at once stays hidden.** When one edit changed both a
   fact's date and place and marked it `RESN`, What's new reported the old version as
   removed, so it still showed on the deploy that announced it and was named again as
-  "Removed". Now it counts as a fact that became restricted, and drops out of past
-  deploys like any other.
+  "Removed". Now, when an edit adds a restricted version of a fact, every shown version
+  of it that the same edit took away counts as having become restricted, and drops out
+  of past deploys like any other. A version deleted outright in that same edit is
+  hidden too, since nothing says which one was rewritten.
 
 ## 0.7.0
 
