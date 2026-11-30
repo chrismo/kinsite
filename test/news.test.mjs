@@ -285,6 +285,18 @@ test('a fact edited and marked RESN in one deploy drops out of the earlier deplo
   p.done()
 })
 
+test('a fact rewritten entirely and marked RESN in one deploy drops out of the earlier deploys that showed it', () => {
+  // Nothing is left in common, so the diff can record a removal and an addition instead of a change.
+  const p = project()
+  const before = stampAll(p, FACTS)
+  for (const s of ['death 1920, Brackenmoor', 'Hollin Cross']) assert.ok(before.includes(s), s)
+  const restricted = edit(edit(FACTS, '2 DATE 1920\n2 PLAC Brackenmoor\n', '2 DATE 1922\n2 PLAC Kettleby\n2 RESN PRIVACY\n'),
+    '2 DATE 1880\n2 PLAC Hollin Cross\n', '2 DATE 1883\n2 PLAC Saltmere\n2 RESN CONFIDENTIAL\n')
+  const html = stampAll(p, restricted)
+  assert.doesNotMatch(html, /Brackenmoor|1920|Kettleby|1922|Hollin Cross|1880|Saltmere|1883/)
+  p.done()
+})
+
 test('a fact marked RESN and later deleted stays out of the earlier deploys that showed it', () => {
   const p = project()
   const restricted = edit(edit(FACTS, '2 PLAC Brackenmoor\n', '2 PLAC Brackenmoor\n2 RESN PRIVACY\n'),

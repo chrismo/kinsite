@@ -7,6 +7,11 @@
   center on the viewer instead of `focus`, chosen in the browser by asking the login
   layer (Cloudflare Access by default, set with `identity`) who is logged in. The
   built site holds only hashes of the emails. Without `viewers`, nothing changes. (#3)
+- **A fact rewritten and restricted at once stays hidden.** When one edit changed both a
+  fact's date and place and marked it `RESN`, What's new reported the old version as
+  removed, so it still showed on the deploy that announced it and was named again as
+  "Removed". Now it counts as a fact that became restricted, and drops out of past
+  deploys like any other.
 
 ## 0.7.0
 
