@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 - **Each login can get their own focus.** The new `viewers` setting maps login emails
   to people. For each of them, the home-page chart and the "Path to ..." breadcrumbs
