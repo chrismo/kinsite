@@ -149,6 +149,8 @@ test('which version is preferred', () => {
 test('RESN: restricted versions never appear, and becoming restricted gives no line', () => {
   const restrict = edit(OLD, '2 DATE 1859\n', '2 DATE 1859\n2 RESN PRIVACY\n')
   assert.equal(changes(OLD, restrict), 'No changes.')
+  assert.equal(changes(OLD, edit(OLD, '2 DATE 1859\n2 PLAC Marrowby\n', '2 DATE 1861\n2 PLAC Kettleby\n2 RESN PRIVACY\n')), 'No changes.',
+    'rewritten and restricted at once, with nothing in common: it became restricted, it was not removed')
   assert.equal(changes(OLD, adaGets('1 BURI\n2 DATE 1902\n2 RESN confidential\n2 NOTE In the family plot\n')), 'No changes.')
   assert.equal(changes(adaGets('1 BURI\n2 DATE 1902\n2 RESN PRIVACY\n'), OLD), 'No changes.')
   const hiddenBurial = adaGets('1 BURI\n2 DATE 1902\n2 RESN PRIVACY\n')
