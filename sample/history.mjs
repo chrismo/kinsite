@@ -55,7 +55,8 @@ s0 = set(s0, 'I10', swap(get(s0, 'I10'), '2 DATE 8 NOV 1906\n3 PHRASE day smudge
 const EMPTY = '0 HEAD\n1 GEDC\n2 VERS 7.0\n0 TRLR\n'
 
 const steps = [
-  { date: '2021-03-14', entries: ['starting-out'], before: 'EMPTY' },
+  { date: '2021-03-14', entries: ['starting-out'], before: 'EMPTY',
+    adds: ['I3', 'I6', 'I9', 'I10', 'I12', 'I13', 'I14', 'F3', 'F4', 'O1', 'O2', 'O3', 'S1', 'S2', 'S3'] },
   // 2022: only the confidential occupation changes, so both deploys drop off the page and 2022 gets none.
   { date: '2022-02-06', before: { I13: r => cut(r, '2 RESN CONFIDENTIAL\n') } },
   { date: '2022-09-18', before: { I13: r => swap(r, '1 OCCU Lighthouse keeper\n', '1 OCCU Lightkeeper\n') } },
@@ -171,7 +172,10 @@ for (let i = steps.length - 1; i >= 0; i--) {
   after[i] = cur
   const { before } = steps[i]
   if (before === 'EMPTY') {
-    // Whatever is still here is what the first deploy adds; records added later were removed on the way back.
+    // What's left is what the first deploy adds. A record here that isn't in its list was added by a later step
+    // that forgot to remove it (() => null) on the way back.
+    const ids = split(cur).map(r => r.id).filter(id => id && id !== 'SUB1')
+    if (ids.join() !== steps[i].adds.join()) throw new Error(`the first deploy would add ${ids}, not ${steps[i].adds}`)
     cur = EMPTY
     continue
   }
@@ -205,6 +209,8 @@ try {
   })
 
   // --- the newest invented tree must lead into the 2026 deploys already stamped ----------------------------------
+  // One diff across them all is compared with their changes put together, which holds while no fact changes in
+  // more than one of them.
   const strip = c => JSON.stringify(c, (k, v) => (k === 'source' ? undefined : v))
   const want = fs.readdirSync(sampleNews).filter(f => /^\d{4}-.*\.changes\.json$/.test(f) && f >= '2026').flatMap(f =>
     JSON.parse(fs.readFileSync(path.join(sampleNews, f), 'utf8')).changes).map(strip).sort()
