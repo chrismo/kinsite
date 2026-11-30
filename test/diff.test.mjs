@@ -151,6 +151,11 @@ test('RESN: restricted versions never appear, and becoming restricted gives no l
   assert.equal(changes(OLD, restrict), 'No changes.')
   assert.equal(changes(OLD, edit(OLD, '2 DATE 1859\n2 PLAC Marrowby\n', '2 DATE 1861\n2 PLAC Kettleby\n2 RESN PRIVACY\n')), 'No changes.',
     'rewritten and restricted at once, with nothing in common: it became restricted, it was not removed')
+  const homes = adaGets('1 RESI\n2 DATE 1880\n2 PLAC Marrowby\n1 RESI\n2 DATE 1890\n2 PLAC Kettleby\n')
+  assert.equal(changes(homes, adaGets('1 RESI\n2 DATE 1895\n2 PLAC Saltmere\n2 RESN PRIVACY\n')), 'No changes.',
+    'one version deleted and another rewritten and restricted: no telling which, so neither is reported removed')
+  assert.equal(changes(homes, adaGets('1 RESI\n2 DATE 1890\n2 PLAC Kettleby\n')), 'Ada Fenwick (I1)\n  Removed: residence 1880, Marrowby',
+    'a plain deletion with no restricted version added is still reported')
   assert.equal(changes(OLD, adaGets('1 BURI\n2 DATE 1902\n2 RESN confidential\n2 NOTE In the family plot\n')), 'No changes.')
   assert.equal(changes(adaGets('1 BURI\n2 DATE 1902\n2 RESN PRIVACY\n'), OLD), 'No changes.')
   const hiddenBurial = adaGets('1 BURI\n2 DATE 1902\n2 RESN PRIVACY\n')
