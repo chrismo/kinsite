@@ -85,7 +85,10 @@ say, but notes and citations on other people's records are shown as written: the
 still name a living relative. A citation's own notes go with the citation, so turning off
 only `notes` still publishes them; a source record's `NOTE` follows `notes`.
 
-Everything in `sample/` is invented: names, places, dates, numbers and addresses.
+Everything in `sample/` is invented: names, places, dates, numbers and addresses. Its
+What's new history before 2026 comes from `node sample/history.mjs`, which replays an
+invented run of deploys through `news stamp`; add a scenario there rather than editing
+the stamp files by hand.
 
 ## Person pages
 
