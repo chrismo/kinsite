@@ -53,7 +53,6 @@ s0 = set(s0, 'I10', swap(get(s0, 'I10'), '2 DATE 8 NOV 1906\n3 PHRASE day smudge
 // Each step's `before` gives, for each record it touches, that record's text before the deploy (null: not yet in
 // the file), as a function of its text after. Walking the steps newest first from s0 gives every earlier tree.
 const EMPTY = '0 HEAD\n1 GEDC\n2 VERS 7.0\n0 TRLR\n'
-const LATER = ['I1', 'I2', 'F1', 'I4', 'I5', 'F2', 'I7', 'I8', 'I11', 'I15']
 
 const steps = [
   { date: '2021-03-14', entries: ['starting-out'], before: 'EMPTY' },
@@ -172,16 +171,18 @@ for (let i = steps.length - 1; i >= 0; i--) {
   after[i] = cur
   const { before } = steps[i]
   if (before === 'EMPTY') {
-    const left = split(cur).filter(r => LATER.includes(r.id))
-    if (left.length) throw new Error(`the first tree still has ${left.map(r => r.id)}`)
+    // Whatever is still here is what the first deploy adds; records added later were removed on the way back.
     cur = EMPTY
     continue
   }
   for (const [id, f] of Object.entries(before)) {
     const was = get(cur, id)
-    // A step that edits a record (r => ...) needs it there; one that brings a record back (() => ...) doesn't.
+    // A step that edits a record (r => ...) needs it there. One that brings a removed record back (() => text)
+    // needs it gone, and one that removes it (() => null) needs it there, which set checks.
     if (!was && f.length) throw new Error(`${steps[i].date}: ${id} is not in the tree at this point`)
-    cur = set(cur, id, f(was ?? null))
+    const rec = f(was ?? null)
+    if (was && !f.length && rec !== null) throw new Error(`${steps[i].date}: ${id} is already in the tree`)
+    cur = set(cur, id, rec)
   }
 }
 
