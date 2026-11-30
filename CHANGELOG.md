@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - **Source details show, in a numbered list of sources.** A source record's author
   (`AUTH`), publication (`PUBL`), text (`TEXT`) and note (`NOTE`) used to be dropped,
