@@ -48,6 +48,10 @@ test('readViewers rejects a file that is not an object of strings', () => {
     assert.throws(() => readViewers(file, new Map(), () => {}), /viewers/)
     fs.rmSync(dir, { recursive: true })
   }
+  const { dir, file } = tmp('viewers.json', {})
+  fs.writeFileSync(file, '{"a@example.org": "I1",}')
+  assert.throws(() => readViewers(file, new Map(), () => {}), /\(in .*viewers\.json\)$/, 'a syntax error names the file')
+  fs.rmSync(dir, { recursive: true })
 })
 
 test('config: viewers resolves against the config directory; identity defaults to Cloudflare Access', () => {
@@ -108,6 +112,9 @@ test('with viewers, pages carry each viewer\'s chart and path, and viewer.js hol
   const abner = s.read('I1.html')
   assert.match(abner, /<template data-viewer=I1><\/template>/, 'a viewer\'s own page has no path')
   assert.match(abner, /<script src=viewer\.js><\/script>/)
+
+  const merrow = s.read('I15.html') // not connected to anyone
+  assert.doesNotMatch(merrow, /class=home|<template/, 'no path for anyone leaves nothing to swap')
   s.done()
 })
 

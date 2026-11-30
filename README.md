@@ -111,7 +111,8 @@ A small `viewer.js` asks the `identity` URL who is logged in, then swaps in that
 person's chart and paths. It remembers the answer for the browser tab's session, so
 logging in as someone else takes a new tab; a failed lookup is tried again on the next
 page. When nobody matches, the lookup fails or the page is opened from disk, the site
-keeps `focus`.
+keeps `focus`. Don't combine `viewers` with `anonymizeLiving` yet: a living viewer's
+own chart reads "Private", and how the two should work together is still open (#87).
 
 The default `identity` is `/cdn-cgi/access/get-identity`, which Cloudflare Access
 answers on any hostname it protects. Another login layer works if some same-site URL
