@@ -119,7 +119,7 @@ test('a viewer mapped to an unknown person is left out with a warning', () => {
 })
 
 // Runs viewer.js against a stand-in page: one .home block with a default child and templates.
-function fakePage({ email, stored, identityOk = true } = {}) {
+function fakePage({ email, stored, identityOk = true, status = 200 } = {}) {
   const home = {
     children: [{ id: 'default' }],
     templates: { I1: { content: { cloneNode: () => ({ id: 'abner' }) } } },
@@ -134,7 +134,7 @@ function fakePage({ email, stored, identityOk = true } = {}) {
     fetch: async url => {
       fetched.push(url)
       if (!identityOk) throw new Error('offline')
-      return { ok: true, json: async () => ({ email }) }
+      return { ok: status < 400, json: async () => ({ email }) }
     },
     crypto: globalThis.crypto, TextEncoder,
   }
@@ -161,11 +161,12 @@ test('viewer.js uses the remembered viewer without asking again', async () => {
 })
 
 test('viewer.js leaves the page alone for an unknown viewer or a failed lookup', async () => {
-  for (const opts of [{ email: 'stranger@example.org' }, { identityOk: false }]) {
+  const cases = [[{ email: 'stranger@example.org' }, ''], [{}, ''], [{ identityOk: false }, undefined], [{ status: 503 }, undefined]]
+  for (const [opts, stored] of cases) {
     const page = fakePage(opts)
     vm.runInNewContext(viewerScript({ [viewerHash('abner@example.org')]: 'I1' }, '/who'), page.ctx)
     await settle()
     assert.equal(page.home.replaced, undefined)
-    assert.equal(page.store.get('kinsite-viewer'), '')
+    assert.equal(page.store.get('kinsite-viewer'), stored, 'an answer is remembered; a failed lookup is asked again on the next page')
   }
 })
