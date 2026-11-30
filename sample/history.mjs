@@ -222,8 +222,8 @@ try {
     const stale = [...new Set([...had, ...made])].filter(f => !had.includes(f) || !made.includes(f) || read(news, f) !== read(sampleNews, f))
     if (stale.length) throw new Error(`sample/news differs from what sample/history.mjs writes: ${stale.join(', ')}`)
   } else {
-    for (const f of had) fs.rmSync(path.join(sampleNews, f))
     for (const f of made) fs.copyFileSync(path.join(news, f), path.join(sampleNews, f))
+    for (const f of had.filter(f => !made.includes(f))) fs.rmSync(path.join(sampleNews, f))
     console.log(`Wrote ${made.length} deploys to sample/news; the 2026 deploys follow from them.`)
   }
 } finally {
