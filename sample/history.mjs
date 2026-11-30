@@ -2,7 +2,8 @@
 // It walks the GEDCOM back in time from the tree before the 2026 deploys, then replays it forward through the real
 // stampNews, so each file is what `kinsite news stamp` would have written that day. To add a scenario, add a step
 // (and its entry in sample/news), run `node sample/history.mjs`, then re-pin the golden hashes:
-// UPDATE_GOLDEN=1 node --test test/golden.test.mjs
+// UPDATE_GOLDEN=1 node --test test/golden.test.mjs. With --check it writes nothing and fails when the stamps in
+// sample/news differ from what it would write; the test suite runs that.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -10,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { diffTrees, readGedcom } from '../lib/diff.mjs'
 import { stampNews } from '../lib/news.mjs'
 
+const check = process.argv.includes('--check')
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const sampleNews = path.join(repo, 'sample/news')
 
@@ -19,6 +21,7 @@ const split = text => {
   return recs.map(r => ({ id: r.match(/^0 @(\w+)@/)?.[1] ?? null, text: r }))
 }
 const get = (text, id) => split(text).find(r => r.id === id)?.text
+// A record the walk back brings back goes just before TRLR; the diff matches records by xref, not position.
 function set(text, id, rec) {
   const recs = split(text)
   const i = recs.findIndex(r => r.id === id)
@@ -26,14 +29,7 @@ function set(text, id, rec) {
     if (i < 0) throw new Error(`set ${id}: not there to remove`)
     recs.splice(i, 1)
   } else if (i >= 0) recs[i] = { id, text: rec }
-  else {
-    // A new record goes before the first record of a later kind/number, keeping the file in xref order.
-    const key = x => [x[0], Number(x.slice(1))]
-    const [k, n] = key(id)
-    let at = recs.findIndex(r => r.id && ((r.id[0] === k && key(r.id)[1] > n) || (k === 'I' && r.id[0] !== 'I' && r.id !== 'SUB1')))
-    if (at < 0) at = recs.length - 1
-    recs.splice(at, 0, { id, text: rec })
-  }
+  else recs.splice(recs.length - 1, 0, { id, text: rec })
   return recs.map(r => r.text).join('')
 }
 const cut = (rec, s) => {
@@ -167,6 +163,8 @@ const steps = [
   { date: '2025-08-10', entries: ['four-years'], before: {} },
 ]
 
+if (steps[0].before !== 'EMPTY') throw new Error('the first step must start from the empty tree')
+
 // --- walk back from s0 ----------------------------------------------------------------------------------------
 const after = []
 let cur = s0
@@ -184,44 +182,50 @@ for (let i = steps.length - 1; i >= 0; i--) {
     cur = set(cur, id, f(was ?? null))
   }
 }
-if (cur !== EMPTY) throw new Error('the walk back did not reach the empty tree')
 
 // --- replay forward through stampNews, in a scratch directory -------------------------------------------------
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'kinsite-history-'))
 const news = path.join(out, 'news'), geds = path.join(out, 'geds')
 fs.mkdirSync(news)
 fs.mkdirSync(geds)
-let prev = path.join(geds, '00-empty.ged')
-fs.writeFileSync(prev, EMPTY)
-steps.forEach((s, i) => {
-  for (const e of s.entries ?? []) fs.copyFileSync(path.join(sampleNews, `${e}.md`), path.join(news, `${e}.md`))
-  const ged = path.join(geds, `${String(i + 1).padStart(2, '0')}-${s.date}.ged`)
-  fs.writeFileSync(ged, after[i])
-  const [y, m, d] = s.date.split('-').map(Number)
-  const file = stampNews({ news, gedcom: ged }, prev, { today: new Date(y, m - 1, d, 12), log: () => {} })
-  if (!file) throw new Error(`${s.date}: nothing stamped`)
-  prev = ged
-})
+try {
+  let prev = path.join(geds, '00-empty.ged')
+  fs.writeFileSync(prev, EMPTY)
+  steps.forEach((s, i) => {
+    for (const e of s.entries ?? []) fs.copyFileSync(path.join(sampleNews, `${e}.md`), path.join(news, `${e}.md`))
+    const ged = path.join(geds, `${String(i + 1).padStart(2, '0')}-${s.date}.ged`)
+    fs.writeFileSync(ged, after[i])
+    const [y, m, d] = s.date.split('-').map(Number)
+    const file = stampNews({ news, gedcom: ged }, prev, { today: new Date(y, m - 1, d, 12), log: () => {} })
+    if (!file) throw new Error(`${s.date}: nothing stamped`)
+    prev = ged
+  })
 
-// --- the newest invented tree must lead into the 2026 deploys already stamped ----------------------------------
-const strip = c => JSON.stringify(c, (k, v) => (k === 'source' ? undefined : v))
-const want = ['2026-11-01', '2026-11-14', '2026-11-22'].flatMap(d =>
-  JSON.parse(fs.readFileSync(path.join(sampleNews, `${d}.changes.json`), 'utf8')).changes).map(strip).sort()
-const old = path.join(geds, 's0.ged'), now = path.join(geds, 'today.ged')
-fs.writeFileSync(old, s0)
-fs.writeFileSync(now, today)
-const got = diffTrees(readGedcom(old), readGedcom(now)).map(strip).sort()
-if (JSON.stringify(got) !== JSON.stringify(want)) {
-  console.error('the 2026 deploys do not follow from the invented history')
-  console.error('want', want, '\ngot', got)
-  process.exit(1)
+  // --- the newest invented tree must lead into the 2026 deploys already stamped ----------------------------------
+  const strip = c => JSON.stringify(c, (k, v) => (k === 'source' ? undefined : v))
+  const want = ['2026-11-01', '2026-11-14', '2026-11-22'].flatMap(d =>
+    JSON.parse(fs.readFileSync(path.join(sampleNews, `${d}.changes.json`), 'utf8')).changes).map(strip).sort()
+  const old = path.join(geds, 's0.ged'), now = path.join(geds, 'today.ged')
+  fs.writeFileSync(old, s0)
+  fs.writeFileSync(now, today)
+  const got = diffTrees(readGedcom(old), readGedcom(now)).map(strip).sort()
+  if (JSON.stringify(got) !== JSON.stringify(want)) {
+    throw new Error(`the 2026 deploys do not follow from the invented history\nwant ${want.join('\n')}\ngot ${got.join('\n')}`)
+  }
+
+  // --- replace the sample's stamps from before 2026 with the new ones, or with --check compare them -------------
+  const stamp = /^\d{4}-\d{2}-\d{2}(-\d+)?\.changes\.json$/
+  const older = f => stamp.test(f) && f < '2026'
+  const made = fs.readdirSync(news).filter(older), had = fs.readdirSync(sampleNews).filter(older)
+  if (check) {
+    const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8')
+    const stale = [...new Set([...had, ...made])].filter(f => !had.includes(f) || !made.includes(f) || read(news, f) !== read(sampleNews, f))
+    if (stale.length) throw new Error(`sample/news differs from what sample/history.mjs writes: ${stale.join(', ')}`)
+  } else {
+    for (const f of had) fs.rmSync(path.join(sampleNews, f))
+    for (const f of made) fs.copyFileSync(path.join(news, f), path.join(sampleNews, f))
+    console.log(`Wrote ${made.length} deploys to sample/news; the 2026 deploys follow from them.`)
+  }
+} finally {
+  fs.rmSync(out, { recursive: true, force: true })
 }
-
-// --- replace the sample's stamps from before 2026 with the new ones ---------------------------------------------
-const stamp = /^\d{4}-\d{2}-\d{2}(-\d+)?\.changes\.json$/
-const older = f => stamp.test(f) && f < '2026'
-for (const f of fs.readdirSync(sampleNews).filter(older)) fs.rmSync(path.join(sampleNews, f))
-const made = fs.readdirSync(news).filter(older)
-for (const f of made) fs.copyFileSync(path.join(news, f), path.join(sampleNews, f))
-fs.rmSync(out, { recursive: true })
-console.log(`Wrote ${made.length} deploys to sample/news; the 2026 deploys follow from them.`)
