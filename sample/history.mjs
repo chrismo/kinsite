@@ -41,7 +41,7 @@ const swap = (rec, a, b) => {
   return rec.replace(a, b)
 }
 
-// --- the 2026 deploys already in sample/news, undone to get the tree as it was before them ---------------------
+// --- the deploys stamped since 2026, undone to get the tree as it was before them; a new stamp needs its undo here
 const today = fs.readFileSync(path.join(repo, 'sample/quill-rook.ged'), 'utf8')
 let s0 = today
 s0 = set(s0, 'I1', cut(get(s0, 'I1'), '1 OCCU Wheelwright\n'))
@@ -205,14 +205,15 @@ try {
 
   // --- the newest invented tree must lead into the 2026 deploys already stamped ----------------------------------
   const strip = c => JSON.stringify(c, (k, v) => (k === 'source' ? undefined : v))
-  const want = ['2026-11-01', '2026-11-14', '2026-11-22'].flatMap(d =>
-    JSON.parse(fs.readFileSync(path.join(sampleNews, `${d}.changes.json`), 'utf8')).changes).map(strip).sort()
+  const want = fs.readdirSync(sampleNews).filter(f => /^\d{4}-.*\.changes\.json$/.test(f) && f >= '2026').flatMap(f =>
+    JSON.parse(fs.readFileSync(path.join(sampleNews, f), 'utf8')).changes).map(strip).sort()
   const old = path.join(geds, 's0.ged'), now = path.join(geds, 'today.ged')
   fs.writeFileSync(old, s0)
   fs.writeFileSync(now, today)
   const got = diffTrees(readGedcom(old), readGedcom(now)).map(strip).sort()
   if (JSON.stringify(got) !== JSON.stringify(want)) {
-    throw new Error(`the 2026 deploys do not follow from the invented history\nwant ${want.join('\n')}\ngot ${got.join('\n')}`)
+    throw new Error('the deploys stamped since 2026 do not follow from the invented history. After stamping a new ' +
+      `deploy on the sample, undo its changes where s0 is made, near the top.\nwant ${want.join('\n')}\ngot ${got.join('\n')}`)
   }
 
   // --- replace the sample's stamps from before 2026 with the new ones, or with --check compare them -------------
