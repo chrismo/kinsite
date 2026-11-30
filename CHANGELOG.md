@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Each login can get their own focus.** The new `viewers` setting maps login emails
+  to people. For each of them, the home-page chart and the "Path to ..." breadcrumbs
+  center on the viewer instead of `focus`, chosen in the browser by asking the login
+  layer (Cloudflare Access by default, set with `identity`) who is logged in. The
+  built site holds only hashes of the emails. Without `viewers`, nothing changes. (#3)
+
 ## 0.7.0
 
 - **Source details show, in a numbered list of sources.** A source record's author

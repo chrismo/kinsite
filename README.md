@@ -45,6 +45,8 @@ For your own tree, write a `kinsite.config.json` next to your GEDCOM:
 | `notes`           | Show person, event and source notes; a citation's own notes go with it        | `true`                 |
 | `news`            | Directory of What's new entries and stamped changes (see "What's new")        | unset: no page         |
 | `who`             | Directory for identify-mode sessions (see "Photos")                           | `who`                  |
+| `viewers`         | File mapping login emails to people, so each viewer gets their own focus      | unset: one focus       |
+| `identity`        | URL that answers who is logged in, with JSON holding `email` (see "Viewers")  | Cloudflare Access's    |
 
 Relative paths resolve against the config file's directory. `FOCUS=I3` or `OUT=dir` in
 the environment override the config for one run. `SINCE=old.ged` previews unpublished
@@ -90,6 +92,34 @@ What's new history before 2026 comes from `node sample/history.mjs`, which repla
 invented run of deploys through `news stamp`; add a scenario there rather than editing
 the stamp files by hand. Its header comment lists the steps, including re-pinning
 `test/golden.sha256`.
+
+### Viewers: each login gets their own focus
+
+A research site behind a login can center on whoever is looking at it. Point `viewers`
+at a JSON file that maps each login email to that person's ID:
+
+```json
+{
+  "abner@example.org": "I1",
+  "kestrel@example.org": "I13"
+}
+```
+
+For each person in the file, the build adds a home-page chart and a "Path to ..."
+breadcrumb on every person page, inside `<template>` blocks the browser doesn't show.
+A small `viewer.js` asks the `identity` URL who is logged in, then swaps in that
+person's chart and paths. It remembers the answer for the browser tab's session. When
+nobody matches, the lookup fails or the page is opened from disk, the site keeps `focus`.
+
+The default `identity` is `/cdn-cgi/access/get-identity`, which Cloudflare Access
+answers on any hostname it protects. Another login layer works if some same-site URL
+returns JSON with an `email` field.
+
+The emails never reach the built site: `viewer.js` holds only a salted SHA-256 hash of
+each one, and the browser hashes the logged-in email the same way. A hash still lets
+someone with the site confirm a guessed address, so keep `viewers` for a site behind a
+login. Keep the file itself out of anything public; the build reads it and warns about
+any ID the GEDCOM doesn't have.
 
 ## Person pages
 
