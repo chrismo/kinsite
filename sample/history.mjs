@@ -179,6 +179,8 @@ for (let i = steps.length - 1; i >= 0; i--) {
   }
   for (const [id, f] of Object.entries(before)) {
     const was = get(cur, id)
+    // A step that edits a record (r => ...) needs it there; one that brings a record back (() => ...) doesn't.
+    if (!was && f.length) throw new Error(`${steps[i].date}: ${id} is not in the tree at this point`)
     cur = set(cur, id, f(was ?? null))
   }
 }

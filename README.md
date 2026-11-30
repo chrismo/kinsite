@@ -88,7 +88,8 @@ only `notes` still publishes them; a source record's `NOTE` follows `notes`.
 Everything in `sample/` is invented: names, places, dates, numbers and addresses. Its
 What's new history before 2026 comes from `node sample/history.mjs`, which replays an
 invented run of deploys through `news stamp`; add a scenario there rather than editing
-the stamp files by hand.
+the stamp files by hand. Its header comment lists the steps, including re-pinning
+`test/golden.sha256`.
 
 ## Person pages
 
