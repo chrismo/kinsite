@@ -167,9 +167,14 @@ const steps = [
       I16: () => null, I17: () => null, F5: () => null,
     },
   },
+  // Corwin and Fennel's banns and license, and a note and citation on their marriage: family events on both pages.
   {
-    date: '2025-05-18',
+    date: '2025-05-18', entries: ['chapel-register'],
     before: {
+      F3: r => cut(cut(r, '1 MARB\n2 DATE SEP 1897\n2 PLAC Lanternfield Chapel, Upper Fennel\n1 MARL\n2 DATE 12 OCT 1897\n' +
+        '2 PLAC Upper Fennel, Brindle Shire, Westmarch\n2 SOUR @S4@\n3 PAGE No. 211\n3 OBJE @O4@\n'),
+      "2 NOTE Fennel's brother Hollis stood as witness.\n2 SOUR @S5@\n3 PAGE 1897, entry 14\n"),
+      O4: () => null, S4: () => null, S5: () => null,
       I8: r => swap(r, '1 NOTE Wrote home twice a year. His last letter asked for replies to\n2 CONT hollis.rook@example.org.\n',
         '1 NOTE Wrote home twice a year.\n'),
     },

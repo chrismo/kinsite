@@ -1,6 +1,8 @@
 {
   "date": "2025-05-18",
-  "entries": [],
+  "entries": [
+    "chapel-register"
+  ],
   "changes": [
     {
       "kind": "note",
@@ -8,6 +10,86 @@
       "id": "I8",
       "from": "Wrote home twice a year.",
       "to": "Wrote home twice a year. His last letter asked for replies to\nhollis.rook@example.org."
+    },
+    {
+      "kind": "note",
+      "op": "added",
+      "fam": "F3",
+      "spouses": [
+        "I3",
+        "I6"
+      ],
+      "event": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "17 OCT 1897",
+        "phrase": "",
+        "plac": "Lanternfield Chapel, Upper Fennel",
+        "resn": ""
+      },
+      "to": "Fennel's brother Hollis stood as witness."
+    },
+    {
+      "kind": "citation",
+      "op": "added",
+      "fam": "F3",
+      "spouses": [
+        "I3",
+        "I6"
+      ],
+      "event": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "17 OCT 1897",
+        "phrase": "",
+        "plac": "Lanternfield Chapel, Upper Fennel",
+        "resn": ""
+      },
+      "to": {
+        "sour": "S5",
+        "title": "Lanternfield Chapel register",
+        "page": "1897, entry 14",
+        "text": "",
+        "notes": []
+      }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "fam": "F3",
+      "spouses": [
+        "I3",
+        "I6"
+      ],
+      "to": {
+        "tag": "MARB",
+        "type": "",
+        "val": "",
+        "date": "SEP 1897",
+        "phrase": "",
+        "plac": "Lanternfield Chapel, Upper Fennel",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "fam": "F3",
+      "spouses": [
+        "I3",
+        "I6"
+      ],
+      "to": {
+        "tag": "MARL",
+        "type": "",
+        "val": "",
+        "date": "12 OCT 1897",
+        "phrase": "",
+        "plac": "Upper Fennel, Brindle Shire, Westmarch",
+        "resn": ""
+      }
     }
   ]
 }

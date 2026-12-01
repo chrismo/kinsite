@@ -300,6 +300,36 @@ test('a couple with an undated NO MARR and no MARR are a partnership, not a marr
   assert.equal(changes(noPell, dated), 'Added: Jonas Pell (I9) and his marriage to Ada Fenwick', 'a dated NO MARR leaves a marriage open')
 })
 
+test('family events: added, removed and changed, named with the other partner', () => {
+  const fam = lines => edit(OLD, '2 PLAC Marrowby\n0 @S1@', `2 PLAC Marrowby\n${lines}0 @S1@`)
+  const div = fam('1 DIV\n2 DATE 1902\n')
+  assert.equal(changes(OLD, div), 'Ada Fenwick (I1)\n  Added: divorce from Jonas Pell, 1902')
+  assert.equal(changes(div, OLD), 'Ada Fenwick (I1)\n  Removed: divorce from Jonas Pell, 1902')
+  assert.equal(changes(div, OLD, PUBLIC), 'Ada Fenwick (I1)\n  Removed: divorce from Jonas Pell')
+  const placed = date => fam(`1 DIV\n2 DATE ${date}\n2 PLAC Kettleby\n`)
+  assert.equal(changes(placed(1902), placed(1903)), 'Ada Fenwick (I1)\n  Changed date of the divorce from Jonas Pell from 1902 to 1903')
+  assert.equal(changes(OLD, fam('1 MARL\n2 DATE 2 JUN 1880\n2 PLAC Marrowby\n')),
+    'Ada Fenwick (I1)\n  Added: marriage license with Jonas Pell, 2 JUN 1880, Marrowby')
+  assert.equal(changes(OLD, fam('1 EVEN\n2 TYPE Moved to the coast\n2 DATE 1895\n')),
+    'Ada Fenwick (I1)\n  Added: Moved to the coast with Jonas Pell, 1895')
+  assert.equal(changes(OLD, edit(OLD, '1 WIFE @I1@\n', '1 WIFE @I1@\n1 NO MARR\n2 DATE TO 1879\n')),
+    'Ada Fenwick (I1)\n  Added: not married to Jonas Pell, as of 1879')
+  assert.equal(changes(OLD, fam('1 DIV\n2 DATE 1902\n2 RESN PRIVACY\n')), 'No changes.')
+  const noPell = edit(OLD, /0 @I9@ INDI\n(?:[12] .*\n)*/, '', '1 HUSB @I9@\n', '')
+  assert.equal(changes(noPell, div), 'Added: Jonas Pell (I9) and his marriage to Ada Fenwick', 'a new couple\'s events are not listed')
+  const young = ged => edit(ged, '2 DATE 1859', '2 DATE 1990')
+  assert.equal(changes(young(OLD), young(div), PUBLIC), 'No changes.', 'a living partner')
+})
+
+test('family events: notes and citations, on the marriage too', () => {
+  const fam = lines => edit(OLD, '2 PLAC Marrowby\n0 @S1@', `2 PLAC Marrowby\n${lines}0 @S1@`)
+  assert.equal(changes(OLD, fam('2 NOTE Banns read.\n')), 'Ada Fenwick (I1)\n  Added a note to the marriage to Jonas Pell: “Banns read.”')
+  const div = fam('1 DIV\n2 DATE 1902\n')
+  assert.equal(changes(div, fam('1 DIV\n2 DATE 1902\n2 SOUR @S1@\n3 PAGE entry 31\n')),
+    'Ada Fenwick (I1)\n  Added a citation to the divorce from Jonas Pell: Marrowby parish register, entry 31')
+  assert.equal(changes(div, fam('1 DIV\n2 DATE 1902\n2 NOTE Filed in Kettleby.\n'), PUBLIC), 'No changes.', 'notes: false')
+})
+
 test('people added and removed, with their marriages and main parents', () => {
   const kit = edit(OLD, '0 @F1@ FAM', `0 @I8@ INDI
 1 NAME Kit /Fenwick/
