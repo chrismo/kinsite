@@ -130,7 +130,14 @@ const steps = [
     before: { I14: r => swap(r, '2 DATE 1928\n2 PLAC Marrowby, Tansy Shire, Westmarch\n', '2 DATE 1928\n') },
   },
   { date: '2024-09-08', entries: ['a-stranger'], before: { I15: () => null } },
-  { date: '2024-09-29', before: { I11: () => null, F3: r => cut(r, '1 CHIL @I11@\n') } },
+  // Corwin's partner and son before his marriage: a partner and a spouse on one page.
+  {
+    date: '2024-09-29', entries: ['before-fennel'],
+    before: {
+      I11: () => null, F3: r => cut(r, '1 CHIL @I11@\n'),
+      I3: r => cut(r, '1 FAMS @F6@\n'), I18: () => null, I19: () => null, F6: () => null,
+    },
+  },
   {
     date: '2024-10-13',
     before: {

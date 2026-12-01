@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { parseGedcom } from '../lib/gedcom.mjs'
 import { Kin } from '../lib/kin.mjs'
 import { Renderer } from '../lib/render.mjs'
@@ -95,6 +96,16 @@ test('a MARR outweighs an undated NO MARR, and a dated one shows under the marri
 
 test('a restricted NO MARR is left out', () => {
   assert.deepEqual(families(page(ged('1 NO MARR\n2 RESN PRIVACY\n')))[0].slice(0, 2), ['Spouse &amp; children', 'Bram Fenwick'])
+})
+
+test('the sample has a partner beside a spouse on one page, and a partner alone on another', () => {
+  const sample = fs.readFileSync(new URL('../sample/quill-rook.ged', import.meta.url), 'utf8')
+  const heads = pid => families(page(sample, pid)).filter(([h]) => h.endsWith('children')).map(([h, partner]) => [h, partner])
+  assert.deepEqual(heads('I3'), [
+    ['Partner &amp; children', 'Rue Thatcher (1873–1940) (not married)'],
+    ['Spouse &amp; children', 'Fennel Rook (1876–1958) (m. 17 OCT 1897 Lanternfield Chapel, Upper Fennel)'],
+  ])
+  assert.deepEqual(heads('I8'), [['Partner &amp; children', 'Maren Sallow (1884–1951) (not married)']])
 })
 
 test('with anonymizeLiving a living couple keeps no NO MARR', () => {

@@ -1,11 +1,42 @@
 {
   "date": "2024-09-29",
-  "entries": [],
+  "entries": [
+    "before-fennel"
+  ],
   "changes": [
     {
       "kind": "person",
       "op": "added",
       "id": "I11"
+    },
+    {
+      "kind": "person",
+      "op": "added",
+      "id": "I18"
+    },
+    {
+      "kind": "person",
+      "op": "added",
+      "id": "I19"
+    },
+    {
+      "kind": "marriage",
+      "op": "added",
+      "fam": "F6",
+      "spouses": [
+        "I3",
+        "I18"
+      ],
+      "marr": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      },
+      "partners": true
     }
   ]
 }
