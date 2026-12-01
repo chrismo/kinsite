@@ -160,6 +160,17 @@ married as of 24 MAR 1880" for `TO 24 MAR 1880`, or "not married from … to …
 family with neither `MARR` nor `NO MARR` is shown as spouses, since a marriage is often
 simply unrecorded. `NO MARR` marked `RESN PRIVACY` or `CONFIDENTIAL` is left out.
 
+A family's other events (`ENGA`, `MARB`, `MARC`, `MARL`, `MARS`, `DIVF`, `DIV`, `ANUL`,
+`CENS`, `RESI` and `EVEN`) show on both partners' pages, under the spouse line, folded
+with their notes, citations and scans like a person's events, by year, with the steps
+toward a marriage before it. The list appears when there's more to show than the spouse
+line does: any such event, or a note or citation on the marriage or a `NO MARR`; it
+then includes the marriage too. A `DIV` or `ANUL` also marks the spouse line, as in
+"(m. 1890; divorced 1902)". In the Sources list, a family event's back-link names the
+other partner: "Marriage license (Jonas Pell)". An image on a family event's citation
+shows in Records on both pages. Notes and citations on the `FAM` record itself, rather
+than on one of its events, aren't shown.
+
 Citations are numbered like footnotes: one number per source, in order of first
 appearance down the page, so every citation of the same `SOUR` record shares its
 number. Under each event, folded until opened, come its notes and citations. A
@@ -176,8 +187,8 @@ them apart. The source's `TEXT` is folded under "Source text", and its
 source's entry as "For this person", with their own page, text, scans and notes. A
 source given inline (`2 SOUR Told by Aunt Wenna`, with no record) has an entry of its
 own for each citation. Following a link in either direction opens any fold around the
-target and marks it briefly; the browser's Back button returns. Marriages don't show
-notes or citations yet.
+target and marks it briefly; the browser's Back button returns. A family's events share
+the page's numbering, and come before the person's own events, as they do on the page.
 
 Plain `http://` and `https://` URLs in notes, citations, source details, event values
 and types, and image captions are links, opening in the same tab. Punctuation
@@ -346,12 +357,13 @@ removed, the name shown, events, notes, citations, photos and documents (by `FIL
 marriage date and place, and parent families with their `PEDI` and `STAT`. A child whose
 main parent family changes gets one "Now listed as a child of …" line. A couple added
 or removed with an undated `NO MARR` reads as a "partnership with" rather than a
-"marriage to"; a `NO MARR` added to or removed from a couple already there isn't
-reported. Tags the site doesn't show never appear, and neither do marriage notes and
-citations.
+"marriage to". A couple's other events, and notes and citations on any of their events,
+are reported under the first partner, naming the other: "Added: divorce from Jonas
+Pell, 1902", "Added a note to the marriage to Jonas Pell: …". A couple added or removed
+whole gets one line, not one per event. Tags the site doesn't show never appear.
 
 GEDCOM facts have no IDs, so versions of one event on one person (and one `TYPE`, for
-`EVEN`), or of one family's marriage, are matched like this: identical versions are
+`EVEN`), or of one family's event, are matched like this: identical versions are
 unchanged; the rest are paired in file order when they share a date or a place, and
 read as changed; anything left over was added or removed. A fact whose date and place
 both changed reads as one removal and one addition. Only versions the page shows are
@@ -471,7 +483,6 @@ to one deploy's news and send it to a relative. "Not yet published" has none.
 6. Record the GEDCOM you just deployed as the new live version.
 
 Links to individual facts aren't possible: a fact has no ID that survives a rebuild.
-Marriage notes and citations aren't covered, as in "What changed".
 
 ## Goals
 

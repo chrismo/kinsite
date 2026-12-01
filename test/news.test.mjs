@@ -309,6 +309,15 @@ test('a fact marked RESN and later deleted stays out of the earlier deploys that
   p.done()
 })
 
+test('a family event edited and marked RESN drops out of the earlier deploys that showed it', () => {
+  const p = project()
+  const div = edit(OLD, '1 WIFE @I1@\n', '1 WIFE @I1@\n1 DIV\n2 DATE 1902\n2 PLAC Kettleby\n')
+  assert.match(stampAll(p, div), /divorce from Jonas Pell, 1902, Kettleby/)
+  const html = stampAll(p, edit(div, '2 DATE 1902\n2 PLAC Kettleby\n', '2 DATE 1903\n2 PLAC Kettleby\n2 RESN PRIVACY\n'))
+  assert.doesNotMatch(html, /Kettleby|1902|1903|divorce/)
+  p.done()
+})
+
 test('a deploy with no narrative shows only its date and changes; one with nothing left to show is left off', () => {
   const p = project()
   p.stamp('2026-11-14T12:00', edit(OLD, '2 DATE 1830', '2 DATE 1831'))

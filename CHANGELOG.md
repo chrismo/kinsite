@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **A family's events show, with their notes, citations and scans.** Only a family's
+  `MARR` date and place used to show. Now its other events (engagement, banns, contract,
+  license, settlement, divorce filed, divorce, annulment, census, residence and `EVEN`)
+  show on both partners' pages under the spouse line, folded like a person's events,
+  and the marriage and `NO MARR` show their notes and citations too. Their citations
+  share the page's numbering, and a scan on one (how Ancestry and RootsMagic attach a
+  marriage license) is copied and shown in Records on both pages instead of being
+  reported as "linked from nothing". A divorce or annulment also marks the spouse line:
+  "(m. 1890; divorced 1902)". `RESN`, `anonymizeLiving`, `citations: false` and
+  `notes: false` cover them as they do a person's events. What's new reports them, and
+  their notes and citations, under the first partner: "Added: divorce from Jonas Pell,
+  1902". That includes a `NO MARR` added to or removed from a couple. In the sample,
+  Corwin and Fennel's marriage has banns, a license with a scan, and a note and
+  citation. (#66)
 - **A couple who never married are partners, not spouses.** A family with the GEDCOM 7
   non-event `NO MARR` and no `DATE`, and no `MARR`, is now headed "Partner & children"
   instead of "Spouse & children", and the partner's line reads "(not married)". A
@@ -10,9 +24,8 @@
   was, since many married couples simply have no `MARR` recorded. A `MARR`, even a
   restricted one, outweighs an undated `NO MARR`, and a restricted `NO MARR` is left
   out. In What's new, a couple added or removed with one reads "partnership with"
-  rather than "marriage to"; a `NO MARR` added to or removed from a couple already
-  there isn't reported. In the sample, Hollis Rook has a partner, and Corwin Quill has
-  a partner before his marriage, so his page shows both headings. (#90)
+  rather than "marriage to". In the sample, Hollis Rook has a partner, and Corwin
+  Quill has a partner before his marriage, so his page shows both headings. (#90)
 
 ## 0.8.0
 

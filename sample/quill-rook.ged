@@ -243,9 +243,21 @@
 1 CHIL @I10@
 1 CHIL @I9@
 1 CHIL @I11@
+1 MARB
+2 DATE SEP 1897
+2 PLAC Lanternfield Chapel, Upper Fennel
+1 MARL
+2 DATE 12 OCT 1897
+2 PLAC Upper Fennel, Brindle Shire, Westmarch
+2 SOUR @S4@
+3 PAGE No. 211
+3 OBJE @O4@
 1 MARR
 2 DATE 17 OCT 1897
 2 PLAC Lanternfield Chapel, Upper Fennel
+2 NOTE Fennel's brother Hollis stood as witness.
+2 SOUR @S5@
+3 PAGE 1897, entry 14
 0 @F4@ FAM
 1 HUSB @I10@
 1 WIFE @I12@
@@ -277,6 +289,11 @@
 2 FORM image/png
 3 MEDI PHOTO
 2 TITL Census of Westmarch, Marrowby 1851, sheet 4 (placeholder image)
+0 @O4@ OBJE
+1 FILE media/license-1897.png
+2 FORM image/png
+3 MEDI MANUSCRIPT
+2 TITL Marriage license, Corwin Quill and Fennel Rook, 1897 (placeholder image)
 0 @S1@ SOUR
 1 TITL Quill family Bible
 0 @S2@ SOUR
@@ -288,4 +305,8 @@
 2 CONT https://example.org/saltmere-survey/photos.
 0 @S3@ SOUR
 1 TITL Census of Westmarch
+0 @S4@ SOUR
+1 TITL Brindle Shire marriage licenses
+0 @S5@ SOUR
+1 TITL Lanternfield Chapel register
 0 TRLR

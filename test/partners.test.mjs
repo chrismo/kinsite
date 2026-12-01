@@ -54,14 +54,14 @@ const page = (text, pid = 'I1') => {
 }
 const plain = html => html.replace(/<[^>]+>/g, '')
 const families = html => [...html.matchAll(/<h3>([^<]*)<\/h3><ul class=rel>(.*?)<\/ul>/g)]
-  .map(([, h, items]) => [h, ...[...items.matchAll(/<li>(.*?)<\/li>/g)].map(m => plain(m[1]))])
+  .map(([, h, items]) => [h, ...[...items.matchAll(/<li>(.*?)<\/li>/g)].map(m => plain(m[1].replace(/<div class="card fam">.*/, '')))])
 
 test('NO MARR is read as a family non-event, with its date, phrase and RESN', () => {
   const { fam } = parseGedcom(ged('1 NO MARR\n2 DATE TO 24 MAR 1880\n3 PHRASE as of the census\n2 RESN PRIVACY\n'))
-  assert.deepEqual(fam.get('F1').noMarrs, [{ tag: 'MARR', date: 'TO 24 MAR 1880', phrase: 'as of the census', resn: 'PRIVACY' }])
+  assert.deepEqual(fam.get('F1').events, [{ tag: 'NO MARR', date: 'TO 24 MAR 1880', phrase: 'as of the census', resn: 'PRIVACY' }])
   assert.deepEqual(fam.get('F1').marrs, [])
-  assert.deepEqual(fam.get('F2').noMarrs, [])
-  assert.deepEqual(parseGedcom(ged('1 NO DEAT\n')).fam.get('F1').noMarrs, [], 'other NO tags are not marriages')
+  assert.deepEqual(fam.get('F2').events, [])
+  assert.deepEqual(parseGedcom(ged('1 NO DEAT\n')).fam.get('F1').events, [], 'other NO tags are not marriages')
 })
 
 test('a couple with an undated NO MARR and no MARR are partners, not spouses', () => {
@@ -110,5 +110,5 @@ test('the sample has a partner beside a spouse on one page, and a partner alone 
 
 test('with anonymizeLiving a living couple keeps no NO MARR', () => {
   const { indi, fam } = parseGedcom(ged().replace('2 DATE 1860', '2 DATE 1990'))
-  assert.deepEqual(anonymize(indi, fam, 2026).fam.get('F1').noMarrs, [])
+  assert.deepEqual(anonymize(indi, fam, 2026).fam.get('F1').events, [])
 })
