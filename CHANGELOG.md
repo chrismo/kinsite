@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0
 
 - **A family's events show, with their notes, citations and scans.** Only a family's
   `MARR` date and place used to show. Now its other events (engagement, banns, contract,
