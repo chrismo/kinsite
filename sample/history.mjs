@@ -146,7 +146,11 @@ const steps = [
         '1 NOTE Kept the family ledger.\n'),
     },
   },
-  { date: '2024-11-03', before: { F4: r => swap(r, '2 DATE 1927\n', '2 DATE 1928\n') } },
+  // Gideon and Saffron's marriage year corrected, and their divorce: "divorced 1952" on the spouse line.
+  {
+    date: '2024-11-03',
+    before: { F4: r => cut(swap(r, '2 DATE 1927\n', '2 DATE 1928\n'), '1 DIV\n2 DATE 1952\n2 PLAC Saltmere, Tansy Shire, Westmarch\n') },
+  },
   { date: '2024-11-17', before: { I2: r => swap(r, '2 DATE 9 OCT 1921\n', '2 DATE 1921\n') } },
   {
     date: '2024-12-01',

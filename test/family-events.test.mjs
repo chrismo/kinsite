@@ -206,3 +206,12 @@ test('nothing from a living couple\'s family events is copied, even where anothe
   assert.deepEqual(build(living, { anonymizeLiving: true }).media, [])
   assert.deepEqual(build(GED, { citations: false }).media, [])
 })
+
+test('the sample shows a divorce on the spouse line and in the list, on both partners\' pages', () => {
+  const sample = fs.readFileSync(new URL('../sample/quill-rook.ged', import.meta.url), 'utf8')
+  for (const [pid, other] of [['I10', 'Saffron Vale (1906–1990)'], ['I12', 'Gideon Osric Quill (1906–1979)']]) {
+    const html = renderer(sample).personPage(pid).html
+    assert.match(plain(section(html, 'Close family')), new RegExp(`${other.replace(/[()]/g, '\\$&')} \\(m\\. 1927 Quietbrook, Tansy Shire, Westmarch; divorced 1952\\)`), pid)
+    assert.deepEqual(famEvents(html), ['Married 1927 · Quietbrook, Tansy Shire, Westmarch', 'Divorced 1952 · Saltmere, Tansy Shire, Westmarch'], pid)
+  }
+})
