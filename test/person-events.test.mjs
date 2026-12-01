@@ -128,3 +128,15 @@ test('What\'s new describes the new facts, and tells FACTs apart by TYPE', () =>
   Added: naturalization 1972, Denver, Colorado`, 'an undated fact pairs with nothing, as an occupation does')
   assert.match(changes(old, cur, PUBLIC), /Removed a will record/)
 })
+
+test('a value on several lines keeps them: line breaks on the page, "; " in What\'s new', () => {
+  const ged = ada('1 DSCR Brown hair\n2 CONT Blue eyes\n2 DATE 1990\n')
+  assert.equal(parseGedcom(ged).indi.get('I1').events.at(-1).val, 'Brown hair\nBlue eyes')
+  assert.match(section(page(ged), 'Life events'), /<span class="lbl">Description<\/span> Brown hair<br>Blue eyes &middot; 1990/)
+  assert.match(changes(GED, ged), /Added: description Brown hair; Blue eyes, 1990/)
+})
+
+test('a family event\'s value keeps its CONT lines too', () => {
+  const ged = `0 @I1@ INDI\n1 NAME Ada /Quill/\n1 FAMS @F1@\n0 @F1@ FAM\n1 WIFE @I1@\n1 EVEN Moved west\n2 CONT by wagon\n2 TYPE Journey\n0 TRLR\n`
+  assert.equal(parseGedcom(ged).fam.get('F1').events[0].val, 'Moved west\nby wagon')
+})

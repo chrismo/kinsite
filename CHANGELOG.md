@@ -12,7 +12,9 @@
   after them. `SSN` and `IDNO` stay hidden, and `piiValues` now returns them, so
   `findLeaks` reports one that reaches a page. What's new describes the new facts:
   "Added: education Riverbend State College, 1983". The README lists the tags shown and
-  hidden. (#95)
+  hidden. An event's value continued with `CONT`, on a person or a family, used to lose
+  every line after the first; now the page keeps its line breaks and What's new joins
+  them with "; ". (#95)
 
 ## 0.9.0
 
