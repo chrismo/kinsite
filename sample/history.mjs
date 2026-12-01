@@ -84,8 +84,8 @@ const steps = [
   {
     date: '2024-01-21',
     before: {
-      I1: r => cut(cut(r, '1 DEAT\n2 DATE 1911\n2 PLAC Saltmere, Tansy Shire, Westmarch\n2 SOUR @S2@\n3 PAGE Plot 14\n'),
-        '1 BURI\n2 PLAC Saltmere churchyard\n2 SOUR @S2@\n3 PAGE Plot 14\n'),
+      I1: r => cut(cut(cut(r, '1 DEAT\n2 DATE 1911\n2 PLAC Saltmere, Tansy Shire, Westmarch\n2 SOUR @S2@\n3 PAGE Plot 14\n'),
+        '1 BURI\n2 PLAC Saltmere churchyard\n2 SOUR @S2@\n3 PAGE Plot 14\n'), '1 PROB\n2 DATE 1911\n2 PLAC Saltmere, Tansy Shire, Westmarch\n'),
     },
   },
   {
@@ -103,7 +103,13 @@ const steps = [
   },
   { date: '2024-03-03', entries: ['another-hollis'], before: { I8: () => null, F2: r => cut(r, '1 CHIL @I8@\n') } },
   { date: '2024-03-03', before: { I8: r => cut(r, '1 EMIG\n2 DATE 1901\n') } },
-  { date: '2024-03-17', before: { I10: r => swap(r, '1 NAME Gideon Osric /Quill/\n', '1 NAME Gideon /Quill/\n') } },
+  {
+    date: '2024-03-17',
+    before: {
+      I10: r => cut(swap(r, '1 NAME Gideon Osric /Quill/\n', '1 NAME Gideon /Quill/\n'),
+        '1 EDUC Saltmere Grammar School\n2 DATE 1920\n2 PLAC Saltmere, Tansy Shire, Westmarch\n'),
+    },
+  },
   {
     date: '2024-04-14', entries: ['one-hollis'],
     before: {
@@ -167,7 +173,7 @@ const steps = [
   {
     date: '2025-02-02', entries: ['hollis-overseas'],
     before: {
-      I8: r => cut(cut(r, '1 DEAT\n2 DATE\n3 PHRASE after 1920, overseas\n'), '1 FAMS @F5@\n'),
+      I8: r => cut(cut(cut(r, '1 DEAT\n2 DATE\n3 PHRASE after 1920, overseas\n'), '1 FAMS @F5@\n'), '1 NATU\n2 DATE 1907\n2 PLAC Port Ashby\n'),
       I16: () => null, I17: () => null, F5: () => null,
     },
   },

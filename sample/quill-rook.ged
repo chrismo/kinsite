@@ -34,6 +34,9 @@
 2 PLAC Saltmere churchyard
 2 SOUR @S2@
 3 PAGE Plot 14
+1 PROB
+2 DATE 1911
+2 PLAC Saltmere, Tansy Shire, Westmarch
 1 SOUR @S3@
 2 PAGE Marrowby, 1851, sheet 4
 2 OBJE @O3@
@@ -58,6 +61,10 @@
 2 PLAC 44 Quillon Ave, Fenwick Hollow, Tansy Shire, Westmarch
 1 DEAT
 2 DATE 1 MAR 1944
+2 PLAC Fenwick Hollow, Tansy Shire, Westmarch
+1 FACT Quill & Son, wheelwrights
+2 TYPE Business
+2 DATE FROM 1895 TO 1930
 2 PLAC Fenwick Hollow, Tansy Shire, Westmarch
 1 OBJE @O2@
 2 CROP
@@ -95,6 +102,7 @@
 1 BIRT
 2 DATE 30 NOV 1876
 2 PLAC Upper Fennel, Brindle Shire, Westmarch
+1 RELI Lanternfield Chapel
 1 DEAT
 2 DATE 1958
 1 OBJE @O2@
@@ -113,6 +121,9 @@
 2 PLAC Upper Fennel, Brindle Shire, Westmarch
 1 EMIG
 2 DATE 1901
+1 NATU
+2 DATE 1907
+2 PLAC Port Ashby
 1 OCCU Lamplighter
 1 DEAT
 2 DATE
@@ -140,6 +151,11 @@
 2 PLAC Fenwick Hollow, Tansy Shire, Westmarch
 1 EVEN Blue ribbon
 2 TYPE Harvest show
+1 EDUC Saltmere Grammar School
+2 DATE 1920
+2 PLAC Saltmere, Tansy Shire, Westmarch
+1 DSCR Tall and red-haired,
+2 CONT with a burn scar on the left hand from the forge
 1 DEAT
 2 DATE 14 AUG 1979
 2 PLAC Marrowby, Tansy Shire, Westmarch
