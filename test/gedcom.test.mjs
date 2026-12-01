@@ -71,7 +71,7 @@ test('family links strip the @ delimiters', () => {
   assert.equal(p.famc, null, 'F2 has no record, so it is not the main family')
   assert.deepEqual(p.fams, ['F1'])
   assert.deepEqual(parseGedcom(GED).fam.get('F1'), {
-    id: 'F1', husb: 'I1', wife: 'I2', chil: ['I3'], marrs: [{ tag: 'MARR', date: '1915', plac: 'Marrowby' }], media: [],
+    id: 'F1', husb: 'I1', wife: 'I2', chil: ['I3'], marrs: [{ tag: 'MARR', date: '1915', plac: 'Marrowby' }], noMarrs: [], media: [],
   })
 })
 

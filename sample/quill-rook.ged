@@ -117,6 +117,7 @@
 2 DATE
 3 PHRASE after 1920, overseas
 1 FAMC @F2@
+1 FAMS @F5@
 1 NOTE Wrote home twice a year. His last letter asked for replies to
 2 CONT hollis.rook@example.org.
 0 @I9@ INDI
@@ -189,6 +190,22 @@
 1 BIRT
 2 DATE 1880
 1 NOTE Not connected to the rest of the tree yet.
+0 @I16@ INDI
+1 NAME Maren /Sallow/
+1 SEX F
+1 BIRT
+2 DATE 1884
+2 PLAC Port Ashby, Farshore
+1 DEAT
+2 DATE 1951
+1 FAMS @F5@
+0 @I17@ INDI
+1 NAME Tobin /Rook/
+1 SEX M
+1 BIRT
+2 DATE 1909
+2 PLAC Port Ashby, Farshore
+1 FAMC @F5@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -220,6 +237,11 @@
 1 MARR
 2 DATE 1927
 2 PLAC Quietbrook, Tansy Shire, Westmarch
+0 @F5@ FAM
+1 HUSB @I8@
+1 WIFE @I16@
+1 CHIL @I17@
+1 NO MARR
 0 @O1@ OBJE
 1 FILE media/gideon.png
 2 FORM image/png

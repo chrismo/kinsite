@@ -17,6 +17,35 @@
         "plac": "",
         "resn": ""
       }
+    },
+    {
+      "kind": "person",
+      "op": "added",
+      "id": "I16"
+    },
+    {
+      "kind": "person",
+      "op": "added",
+      "id": "I17"
+    },
+    {
+      "kind": "marriage",
+      "op": "added",
+      "fam": "F5",
+      "spouses": [
+        "I8",
+        "I16"
+      ],
+      "marr": {
+        "tag": "MARR",
+        "type": "",
+        "val": "",
+        "date": "",
+        "phrase": "",
+        "plac": "",
+        "resn": ""
+      },
+      "partners": true
     }
   ]
 }

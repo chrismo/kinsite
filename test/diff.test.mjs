@@ -287,6 +287,19 @@ test('marriages: added, removed, and date or place changed', () => {
     'date and place both changed is a removal and an addition, as for any event')
 })
 
+test('a couple with an undated NO MARR and no MARR are a partnership, not a marriage', () => {
+  const partners = edit(OLD, '1 MARR\n2 DATE 1880\n2 PLAC Marrowby\n', '1 NO MARR\n')
+  const single = edit(partners, '1 HUSB @I9@\n', '', '1 FAMS @F3@\n0 @F1@', '0 @F1@')
+  assert.equal(changes(single, partners), 'Ada Fenwick (I1)\n  Added: partnership with Jonas Pell')
+  assert.equal(changes(partners, single), 'Ada Fenwick (I1)\n  Removed: partnership with Jonas Pell')
+  assert.equal(changes(partners, single, PUBLIC), 'Ada Fenwick (I1)\n  Removed a partnership with Jonas Pell')
+  const noPell = edit(partners, /0 @I9@ INDI\n(?:[12] .*\n)*/, '', '1 HUSB @I9@\n', '')
+  assert.equal(changes(noPell, partners), 'Added: Jonas Pell (I9) and his partnership with Ada Fenwick')
+  assert.equal(changes(partners, noPell), 'Removed: Jonas Pell (I9) and his partnership with Ada Fenwick')
+  const dated = edit(partners, '1 NO MARR\n', '1 NO MARR\n2 DATE TO 1880\n')
+  assert.equal(changes(noPell, dated), 'Added: Jonas Pell (I9) and his marriage to Ada Fenwick', 'a dated NO MARR leaves a marriage open')
+})
+
 test('people added and removed, with their marriages and main parents', () => {
   const kit = edit(OLD, '0 @F1@ FAM', `0 @I8@ INDI
 1 NAME Kit /Fenwick/

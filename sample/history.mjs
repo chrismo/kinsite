@@ -152,7 +152,14 @@ const steps = [
   { date: '2024-12-01', before: { I9: r => cut(r, '1 DEAT\n2 DATE 1987\n') } },
   { date: '2024-12-29', entries: ['year-end-2024'], before: {} },
   // 2025: exactly three deploys, the fewest that get an outline.
-  { date: '2025-02-02', entries: ['hollis-overseas'], before: { I8: r => cut(r, '1 DEAT\n2 DATE\n3 PHRASE after 1920, overseas\n') } },
+  // Hollis's partner and son: a family with NO MARR, so his page reads "Partner & children".
+  {
+    date: '2025-02-02', entries: ['hollis-overseas'],
+    before: {
+      I8: r => cut(cut(r, '1 DEAT\n2 DATE\n3 PHRASE after 1920, overseas\n'), '1 FAMS @F5@\n'),
+      I16: () => null, I17: () => null, F5: () => null,
+    },
+  },
   {
     date: '2025-05-18',
     before: {
