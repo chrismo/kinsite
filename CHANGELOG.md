@@ -11,8 +11,8 @@
   restricted one, outweighs an undated `NO MARR`, and a restricted `NO MARR` is left
   out. In What's new, a couple added or removed with one reads "partnership with"
   rather than "marriage to"; a `NO MARR` added to or removed from a couple already
-  there isn't reported. The sample tree has one such couple: Hollis Rook and Maren
-  Sallow. (#90)
+  there isn't reported. In the sample, Hollis Rook has a partner, and Corwin Quill has
+  a partner before his marriage, so his page shows both headings. (#90)
 
 ## 0.8.0
 

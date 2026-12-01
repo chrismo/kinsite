@@ -67,6 +67,7 @@
 3 WIDTH 140
 2 TITL Corwin, far left
 1 FAMC @F1@
+1 FAMS @F6@
 1 FAMS @F3@
 0 @I4@ INDI
 1 NAME Dorrit /Rook/
@@ -206,6 +207,22 @@
 2 DATE 1909
 2 PLAC Port Ashby, Farshore
 1 FAMC @F5@
+0 @I18@ INDI
+1 NAME Rue /Thatcher/
+1 SEX F
+1 BIRT
+2 DATE 1873
+2 PLAC Marrowby, Tansy Shire, Westmarch
+1 DEAT
+2 DATE 1940
+1 FAMS @F6@
+0 @I19@ INDI
+1 NAME Rowan /Thatcher/
+1 SEX M
+1 BIRT
+2 DATE 1894
+2 PLAC Marrowby, Tansy Shire, Westmarch
+1 FAMC @F6@
 0 @F1@ FAM
 1 HUSB @I1@
 1 WIFE @I2@
@@ -241,6 +258,11 @@
 1 HUSB @I8@
 1 WIFE @I16@
 1 CHIL @I17@
+1 NO MARR
+0 @F6@ FAM
+1 HUSB @I3@
+1 WIFE @I18@
+1 CHIL @I19@
 1 NO MARR
 0 @O1@ OBJE
 1 FILE media/gideon.png
