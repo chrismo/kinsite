@@ -15,7 +15,7 @@
   their notes and citations, under the first partner: "Added: divorce from Jonas Pell,
   1902". That includes a `NO MARR` added to or removed from a couple. In the sample,
   Corwin and Fennel's marriage has banns, a license with a scan, and a note and
-  citation. (#66)
+  citation, and Gideon and Saffron divorce in 1952. (#66)
 - **A couple who never married are partners, not spouses.** A family with the GEDCOM 7
   non-event `NO MARR` and no `DATE`, and no `MARR`, is now headed "Partner & children"
   instead of "Spouse & children", and the partner's line reads "(not married)". A

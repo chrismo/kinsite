@@ -28,6 +28,24 @@
         "plac": "Quietbrook, Tansy Shire, Westmarch",
         "resn": ""
       }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "fam": "F4",
+      "spouses": [
+        "I10",
+        "I12"
+      ],
+      "to": {
+        "tag": "DIV",
+        "type": "",
+        "val": "",
+        "date": "1952",
+        "phrase": "",
+        "plac": "Saltmere, Tansy Shire, Westmarch",
+        "resn": ""
+      }
     }
   ]
 }
