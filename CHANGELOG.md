@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **Every individual event and attribute shows.** Person pages used to show only
+  `BIRT`, `CHR`, `BAPM`, `DEAT`, `BURI`, `RESI`, `EMIG`, `OCCU` and `EVEN`, and dropped
+  the rest without a word. Now every GEDCOM 7 individual event and attribute shows in
+  Life events with its date, place, notes, citations and scans: education, graduated,
+  religion, census, property, probate, ordained, immigrated, naturalized, retired, will,
+  cremated, adopted and the rest, with an attribute's value after its label. A `FACT`
+  is labeled by its `TYPE`, as `EVEN` is. A cremation goes with the burial, and probate
+  after them. `SSN` and `IDNO` stay hidden, and `piiValues` now returns them, so
+  `findLeaks` reports one that reaches a page. What's new describes the new facts:
+  "Added: education Riverbend State College, 1983". The README lists the tags shown and
+  hidden. (#95)
+
 ## 0.9.0
 
 - **A family's events show, with their notes, citations and scans.** Only a family's

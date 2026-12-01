@@ -135,15 +135,25 @@ outline of links to them: a row under the name, or a list in the left margin on 
 1260px or wider, which marks the section in view. Following a link, or a `#id` in the
 address, opens a folded section.
 
-Life events run in date order: births and christenings first, deaths and burials last,
-and the rest by year between them, undated ones last. An event with citations or notes
+Life events run in date order: births and christenings first, then the rest by year,
+undated ones last, then deaths, burials and cremations, then probate. An event with citations or notes
 shows as one line ending in what it holds, such as `▸ 2 sources · 1 scan · notes`;
 clicking the line opens them in place. The count is of distinct sources: two citations
 of one source record count once. "Show all sources" opens every event at once.
 
+Life events include every individual event and attribute in GEDCOM 7 but two, each with
+its date, place, notes, citations and scans; an attribute's value follows its label.
+
+| Shown | Tags |
+| ----- | ---- |
+| Events | `BIRT`, `CHR`, `BAPM`, `DEAT`, `BURI`, `CREM`, `ADOP`, `BARM`, `BASM`, `BLES`, `CHRA`, `CONF`, `FCOM`, `GRAD`, `ORDN`, `RETI`, `RESI`, `CENS`, `EMIG`, `IMMI`, `NATU`, `WILL`, `PROB` |
+| Attributes | `CAST`, `DSCR`, `EDUC`, `NATI`, `NCHI`, `NMR`, `OCCU`, `PROP`, `RELI`, `TITL` |
+| Labeled by `TYPE` | `EVEN` ("Event" without one, "Residence" for `TYPE Living`), `FACT` ("Fact" without one) |
+| **Hidden** | `SSN`, `IDNO`: never shown, like contact details |
+
 ## Facts and their sources
 
-When a GEDCOM records a birth, christening, baptism, death or burial more than once,
+When a GEDCOM records a birth, christening, baptism, death, burial or cremation more than once,
 the person page shows the versions together, in file order, which GEDCOM 7 uses for
 preference: the first shown is marked preferred and the rest alternates. Versions
 with nothing to show, and those marked `RESN PRIVACY` or `CONFIDENTIAL`, are left out.
@@ -490,7 +500,7 @@ Links to individual facts aren't possible: a fact has no ID that survives a rebu
   but every page must be readable without it.
 - **No contact details.** The build removes phone numbers, email addresses, street
   addresses and PO boxes from places, notes and citations; never reads contact fields (`ADDR`,
-  `PHON`, `EMAIL`); and hides events marked `RESN PRIVACY` or `CONFIDENTIAL`.
+  `PHON`, `EMAIL`) or ID numbers (`SSN`, `IDNO`); and hides events marked `RESN PRIVACY` or `CONFIDENTIAL`.
 - **Living people suited to the audience.** By default living people appear as-is,
   which is fine for a site behind proper authorization. For a public site, set
   `"anonymizeLiving": true`: anyone with no `DEAT` event who was born within the last
