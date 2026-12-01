@@ -143,6 +143,7 @@ of one source record count once. "Show all sources" opens every event at once.
 
 Life events include every individual event and attribute in GEDCOM 7 but two, each with
 its date, place, notes, citations and scans; an attribute's value follows its label.
+A value continued with `CONT` keeps its line breaks, on a person's events and a family's.
 
 | Shown | Tags |
 | ----- | ---- |
