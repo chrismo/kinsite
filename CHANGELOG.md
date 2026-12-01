@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- **A couple who never married are partners, not spouses.** A family with the GEDCOM 7
+  non-event `NO MARR` and no `DATE`, and no `MARR`, is now headed "Partner & children"
+  instead of "Spouse & children", and the partner's line reads "(not married)". A
+  `NO MARR` with a `DATE` period keeps "Spouse & children" and reads "not married as of
+  …" (`TO`) or "not married from … to …" (`FROM`). A family with neither stays as it
+  was, since many married couples simply have no `MARR` recorded. A `MARR`, even a
+  restricted one, outweighs an undated `NO MARR`, and a restricted `NO MARR` is left
+  out. In What's new, a couple added or removed with one reads "partnership with"
+  rather than "marriage to"; a `NO MARR` added to or removed from a couple already
+  there isn't reported. The sample tree has one such couple: Hollis Rook and Maren
+  Sallow. (#90)
+
 ## 0.8.0
 
 - **Each login can get their own focus.** The new `viewers` setting maps login emails

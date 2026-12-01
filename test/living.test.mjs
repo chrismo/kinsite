@@ -45,7 +45,7 @@ test('anonymize swaps living people for Private stubs, keeps relationships, and 
     fams: ['F2'], media: [], notes: [], sources: [],
   })
   assert.equal(a.fam.get('F1'), fam.get('F1'))
-  assert.deepEqual(a.fam.get('F2'), { id: 'F2', husb: 'I2', wife: null, chil: [], marrs: [] })
+  assert.deepEqual(a.fam.get('F2'), { id: 'F2', husb: 'I2', wife: null, chil: [], marrs: [], noMarrs: [] })
   assert.equal(indi.get('I2').name, 'New Zed', 'input is not mutated')
   assert.deepEqual(fam.get('F2').marrs[0].plac, 'Glimmerholt')
 })

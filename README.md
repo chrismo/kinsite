@@ -152,6 +152,14 @@ Life spans and the birth-year sort use the first version with a year. With
 restricted or not. A family's marriage works the same way: the spouse line shows the
 first `MARR` shown, marked preferred when there are others, with the rest under it.
 
+A family with an undated `NO MARR` (GEDCOM 7's way to say no marriage occurred) and no
+`MARR` is headed "Partner & children" rather than "Spouse & children", with "(not
+married)" after the partner's name. A `NO MARR` with a `DATE` period doesn't rule out a
+later marriage, so the heading stays "Spouse & children" and the line reads "not
+married as of 24 MAR 1880" for `TO 24 MAR 1880`, or "not married from … to …". A
+family with neither `MARR` nor `NO MARR` is shown as spouses, since a marriage is often
+simply unrecorded. `NO MARR` marked `RESN PRIVACY` or `CONFIDENTIAL` is left out.
+
 Citations are numbered like footnotes: one number per source, in order of first
 appearance down the page, so every citation of the same `SOUR` record shares its
 number. Under each event, folded until opened, come its notes and citations. A
@@ -336,8 +344,11 @@ Removed: Jonas Pell (I9) and his marriage to Ada Fenwick
 It reports what changed on the site, not in the GEDCOM: people and marriages added or
 removed, the name shown, events, notes, citations, photos and documents (by `FILE`),
 marriage date and place, and parent families with their `PEDI` and `STAT`. A child whose
-main parent family changes gets one "Now listed as a child of …" line. Tags the site
-doesn't show never appear, and neither do marriage notes and citations.
+main parent family changes gets one "Now listed as a child of …" line. A couple added
+or removed with an undated `NO MARR` reads as a "partnership with" rather than a
+"marriage to"; a `NO MARR` added to or removed from a couple already there isn't
+reported. Tags the site doesn't show never appear, and neither do marriage notes and
+citations.
 
 GEDCOM facts have no IDs, so versions of one event on one person (and one `TYPE`, for
 `EVEN`), or of one family's marriage, are matched like this: identical versions are
