@@ -14,7 +14,9 @@
   "Added: education Riverbend State College, 1983". The README lists the tags shown and
   hidden. An event's value continued with `CONT`, on a person or a family, used to lose
   every line after the first; now the page keeps its line breaks and What's new joins
-  them with "; ". (#95)
+  them with "; ". In the sample, Gideon has an education and a two-line description,
+  Corwin a business (`FACT`), Fennel a religion, Hollis a naturalization, and Abner
+  probate. (#95)
 
 ## 0.9.0
 

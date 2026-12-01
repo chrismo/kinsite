@@ -8,6 +8,20 @@
       "id": "I10",
       "from": "Gideon Quill",
       "to": "Gideon Osric Quill"
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I10",
+      "to": {
+        "tag": "EDUC",
+        "type": "",
+        "val": "Saltmere Grammar School",
+        "date": "1920",
+        "phrase": "",
+        "plac": "Saltmere, Tansy Shire, Westmarch",
+        "resn": ""
+      }
     }
   ]
 }

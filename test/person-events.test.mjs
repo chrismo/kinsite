@@ -140,3 +140,16 @@ test('a family event\'s value keeps its CONT lines too', () => {
   const ged = `0 @I1@ INDI\n1 NAME Ada /Quill/\n1 FAMS @F1@\n0 @F1@ FAM\n1 WIFE @I1@\n1 EVEN Moved west\n2 CONT by wagon\n2 TYPE Journey\n0 TRLR\n`
   assert.equal(parseGedcom(ged).fam.get('F1').events[0].val, 'Moved west\nby wagon')
 })
+
+test('the sample shows an education, a description on two lines, a business, a religion, a naturalization and probate', () => {
+  const sample = fs.readFileSync(new URL('../sample/quill-rook.ged', import.meta.url), 'utf8')
+  const { indi, fam } = parseGedcom(sample)
+  const html = pid => new Renderer({ indi, fam, kin: new Kin(indi, fam, pid), copied: new Map() }).personPage(pid).html
+  const events = pid => lifeEvents(html(pid))
+  assert.ok(events('I10').includes('Education Saltmere Grammar School · 1920 · Saltmere, Tansy Shire, Westmarch'))
+  assert.match(html('I10'), /<span class="lbl">Description<\/span> Tall and red-haired,<br>with a burn scar on the left hand from the forge</)
+  assert.ok(events('I3').includes('Business Quill &amp; Son, wheelwrights · 1895 – 1930 · Fenwick Hollow, Tansy Shire, Westmarch'))
+  assert.ok(events('I6').includes('Religion Lanternfield Chapel'))
+  assert.ok(events('I8').includes('Naturalized 1907 · Port Ashby'))
+  assert.equal(events('I1').at(-1), 'Probate 1911 · Saltmere, Tansy Shire, Westmarch')
+})

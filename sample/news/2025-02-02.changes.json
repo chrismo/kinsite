@@ -9,6 +9,20 @@
       "op": "added",
       "id": "I8",
       "to": {
+        "tag": "NATU",
+        "type": "",
+        "val": "",
+        "date": "1907",
+        "phrase": "",
+        "plac": "Port Ashby",
+        "resn": ""
+      }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I8",
+      "to": {
         "tag": "DEAT",
         "type": "",
         "val": "",

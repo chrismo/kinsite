@@ -52,6 +52,20 @@
         "plac": "Saltmere churchyard",
         "resn": ""
       }
+    },
+    {
+      "kind": "event",
+      "op": "added",
+      "id": "I1",
+      "to": {
+        "tag": "PROB",
+        "type": "",
+        "val": "",
+        "date": "1911",
+        "phrase": "",
+        "plac": "Saltmere, Tansy Shire, Westmarch",
+        "resn": ""
+      }
     }
   ]
 }
