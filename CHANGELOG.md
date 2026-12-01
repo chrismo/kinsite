@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 - **Every individual event and attribute shows.** Person pages used to show only
   `BIRT`, `CHR`, `BAPM`, `DEAT`, `BURI`, `RESI`, `EMIG`, `OCCU` and `EVEN`, and dropped
